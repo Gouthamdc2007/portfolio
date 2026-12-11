@@ -273,10 +273,10 @@
   const typedEl = document.querySelector('.typed-text');
   if (typedEl) {
     const words = [
-      'Web Developer',
-      'Backend Engineer',
-      'Software Developer',
-      'IoT & AI Builder',
+      'Full-Stack Engineer',
+      'AI & LLM Agent Builder',
+      'FinTech & FastAPI Dev',
+      '3D WebGL & React Builder',
     ];
     let wi = 0, ci = 0, deleting = false;
     function tick() {
@@ -595,6 +595,26 @@
       }
     }
   })();
+
+  // ─── PROJECTS CATEGORY FILTER (projects.html) ──
+  const projFilterBtns = document.querySelectorAll('.project-filter-btn');
+  const projArchiveCards = document.querySelectorAll('.project-archive-card');
+  if (projFilterBtns.length && projArchiveCards.length) {
+    projFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        playClickSound('button');
+        projFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projArchiveCards.forEach(card => {
+          const cats = (card.dataset.category || '').split(/\s+/);
+          const match = filter === 'all' || cats.includes(filter);
+          card.style.display = match ? '' : 'none';
+          if (match) card.classList.add('visible');
+        });
+      });
+    });
+  }
 
   // ─── FOOTER YEAR ──────────────────────────────
   document.querySelectorAll('.footer-year').forEach(el => {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects — Goutham Kumar SK</title>
-  <meta name="description" content="Explore projects built by Goutham Kumar SK — GenZ Library Management Portal, Restaurant Web App with SQL, and IoT AI Chatbot." />
+  <meta name="description" content="Explore 15+ projects built by Goutham Kumar SK — BharatVest AI, OmniPilot AI, LedgerPilot AI, SpendWise, Saraswathi Kitchen, Celestial Companion, GenZ Library, 3D WebGL Games, and IoT Systems." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="style.css" />
@@ -53,77 +53,252 @@
     <!-- PAGE HERO -->
     <header class="page-hero">
       <div class="container">
-        <p class="page-hero-label">Portfolio &amp; Case Studies</p>
-        <h1>Featured <span class="gradient-text">Software Projects</span></h1>
-        <p>A deep dive into systems I've built — covering web applications, relational SQL persistence, and IoT hardware control.</p>
+        <p class="page-hero-label">Portfolio &amp; Engineering Case Studies</p>
+        <h1>15+ Built <span class="gradient-text">Software Projects</span></h1>
+        <p>Production systems spanning AI &amp; LLM Agents, Quantitative FinTech, Full-Stack E-Commerce, 3D WebGL Vision &amp; Games, Networking, and Embedded IoT.</p>
       </div>
     </header>
     <div class="page-divider container"></div>
+
+    <!-- CATEGORY FILTER BAR -->
+    <div class="container fade-up">
+      <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+        <button class="project-filter-btn active" data-filter="all" type="button">All Projects (15)</button>
+        <button class="project-filter-btn" data-filter="ai" type="button">🤖 AI &amp; ML Agents</button>
+        <button class="project-filter-btn" data-filter="fintech" type="button">📈 FinTech &amp; SaaS</button>
+        <button class="project-filter-btn" data-filter="web" type="button">🌐 Web &amp; E-Commerce</button>
+        <button class="project-filter-btn" data-filter="3d" type="button">🎮 3D, WebGL &amp; Games</button>
+        <button class="project-filter-btn" data-filter="systems" type="button">⚡ Tools &amp; IoT Systems</button>
+      </div>
+    </div>
 
     <!-- PROJECTS LIST -->
     <section class="section" style="padding-top:0">
       <div class="container" style="display:flex;flex-direction:column;gap:var(--s4);">
 
-        <div style="display:flex;flex-direction:column;gap:var(--s5);text-align:left;">
+        <div id="projects-archive-list" style="display:flex;flex-direction:column;gap:var(--s4);text-align:left;">
 
-            <!-- ══════════════ PROJECT 1 ══════════════ -->
-            <article class="card" id="proj-1" style="padding:var(--s5);margin-bottom:var(--s4);">
-              <div style="display:grid;grid-template-columns:260px 1fr;gap:var(--s4);align-items:start;">
-                <div class="project-thumb thumb-library" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
-                  ⚡
+            <!-- ══════════════ PROJECT 01: BharatVest AI ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-bharatvest" data-category="ai fintech" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-fintech" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  📈
                 </div>
                 <div>
                   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                    <div class="project-num">Featured Project 01 · Full-Stack Web App</div>
-                    <span class="badge badge-live">Live System · Production Ready</span>
+                    <div class="project-num">Project 01 · AI &amp; Quantitative FinTech (Dec 2026)</div>
+                    <span class="badge badge-live">Full-Stack ML · FastAPI</span>
                   </div>
-                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">GenZ Library — Smart Digital E-Library Portal</h2>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">BharatVest AI — Indian Stock Market &amp; Mutual Fund Intelligence</h2>
                   <p style="margin-bottom:var(--s3);line-height:1.75;">
-                    A modern, full-stack digital e-library management portal designed for contemporary college students and faculty.
-                    Features a curated catalog of 50+ programming, AI, CS, and FAANG placement books, dynamic HTML5 canvas cover generation,
-                    instant title/author search with category pills, a dual theme engine (Cyber Dark &amp; Clean Light mode), full student/admin
-                    authentication with encrypted password hashing, and automated borrowing lifecycle workflows.
+                    A local-first, evidence-based Indian financial intelligence platform focused on <strong>NSE, BSE, and AMFI Mutual Funds</strong> across all 14 SEBI categories.
+                    Every Buy Candidate, Hold, Watchlist, Avoid, or Insufficient Data signal is backed by traceable fundamental, technical (SMA 20/50/200), valuation, and ML evidence.
                   </p>
-
-                  <!-- Architecture Highlights -->
                   <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:var(--s3);margin-bottom:var(--s3);">
                     <strong style="font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;">
                       System Architecture &amp; Core Capabilities
                     </strong>
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
                       <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Universal SQL Engine (MySQL + SQLite)
+                        <span style="color:var(--green);font-weight:700;">✓</span> Causal ML: Ridge, RF, XGBoost, ARIMA
                       </div>
                       <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> 50+ Curated E-Book Catalog
+                        <span style="color:var(--green);font-weight:700;">✓</span> Walk-Forward Horizon-Embargo Backtest
                       </div>
                       <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Canvas Book Cover Generator
+                        <span style="color:var(--green);font-weight:700;">✓</span> 14 SEBI Mutual Fund Categories &amp; SIP
                       </div>
                       <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> User Auth &amp; Password Hashing
+                        <span style="color:var(--green);font-weight:700;">✓</span> Grounded Financial AI Assistant
                       </div>
                       <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Dual Theme (Dark / Light Mode)
+                        <span style="color:var(--green);font-weight:700;">✓</span> 80% Calibrated Uncertainty Intervals
                       </div>
                       <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Responsive Student Dashboard
+                        <span style="color:var(--green);font-weight:700;">✓</span> SQLite + IndexedDB Portfolio Tracker
                       </div>
                     </div>
                   </div>
-
                   <div class="project-tags" style="margin-bottom:var(--s3);">
-                    <span class="tag">PHP 8.x</span>
-                    <span class="tag">MySQL / SQLite</span>
-                    <span class="tag">JavaScript (ES6+)</span>
-                    <span class="tag">Canvas API</span>
-                    <span class="tag">CSS3 Glassmorphism</span>
-                    <span class="tag">REST API Auth</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">XGBoost / scikit-learn</span>
+                    <span class="tag">React 18</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Recharts</span>
                   </div>
-
                   <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
-                    <a href="https://github.com/Gouthamdc2007/genz_library" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <a href="https://github.com/Gouthamdc2007" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View GitHub Profile ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 02: OmniPilot AI ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-omnipilot" data-category="ai" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-ai" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  🤖
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 02 · Autonomous AI Agent (Dec 2026)</div>
+                    <span class="badge badge-iot">LangGraph · Ollama LLM</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">OmniPilot AI — Human-in-the-Loop Automation Agent</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    A local-first personal automation agent that interprets natural-language and voice commands using a local <strong>Ollama LLM</strong>,
+                    constructs structured multi-step execution plans via a modular <strong>LangGraph</strong> pipeline, queues every action for explicit human approval,
+                    and writes an immutable 13-table SQLite WAL audit log.
+                  </p>
+                  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:var(--s3);margin-bottom:var(--s3);">
+                    <strong style="font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;">
+                      System Architecture &amp; Security Controls
+                    </strong>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> LangGraph Task &amp; Planning Pipeline
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Visual Approval Queue &amp; Timeline
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Local Ollama LLM Inference
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Web Speech Voice Command Input
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> PBKDF2-HMAC-SHA256 &amp; JWT Security
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Path-Traversal &amp; Allowlist Sandbox
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">LangGraph</span>
+                    <span class="tag">Ollama</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">SQLAlchemy</span>
+                    <span class="tag">React 19</span>
+                    <span class="tag">TypeScript</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View GitHub Profile ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 03: LedgerPilot AI ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-ledgerpilot" data-category="ai fintech" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-fintech" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  🧾
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 03 · Enterprise FinTech &amp; Compliance (Oct 2026)</div>
+                    <span class="badge badge-live">Next.js 16 · PostgreSQL</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">LedgerPilot AI — CA Accounting &amp; Tax Automation Platform</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Enterprise-grade AI-assisted accounting platform engineered for Chartered Accountant (CA) firms in India.
+                    Enforces deterministic double-entry integrity (<code>Decimal</code> / <code>NUMERIC(18,2)</code>), Four-Eyes RBAC posting approvals,
+                    immutable audit trails, offline OCR voucher extraction, and statutory GST &amp; Income-tax Act 2025 compliance.
+                  </p>
+                  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:var(--s3);margin-bottom:var(--s3);">
+                    <strong style="font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;">
+                      System Architecture &amp; Statutory Modules
+                    </strong>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Deterministic Double-Entry Engine
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Four-Eyes Partner Approval RBAC
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> CGST / SGST / IGST &amp; ITC Workpapers
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Trial Balance, P&amp;L &amp; Balance Sheet
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Offline Deterministic OCR Extraction
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Dockerized PostgreSQL 16 Stack
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Next.js 16</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Docker Compose</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View GitHub Profile ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 04: SpendWise ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-spendwise" data-category="fintech" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-eco" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  💰
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 04 · Full-Stack SaaS (Dec 2026)</div>
+                    <span class="badge badge-live">React · Node.js · Express</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">SpendWise — Smart Personal Expense &amp; Budget Tracker</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    A full-stack personal finance management application featuring React + TypeScript dashboards, Recharts analytics,
+                    recurring transaction automation, category budgets, PDF financial exports via <code>jsPDF</code>, JWT + bcrypt authentication,
+                    and isolated per-account folder storage.
+                  </p>
+                  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:var(--s3);margin-bottom:var(--s3);">
+                    <strong style="font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;">
+                      System Architecture &amp; Features
+                    </strong>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Express REST API + Zod Validation
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> JWT, bcrypt, Helmet &amp; Rate Limiting
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Recharts Spending Analytics
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Automated PDF Report Generation
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">React 18</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Express</span>
+                    <span class="tag">Tailwind CSS</span>
+                    <span class="tag">Recharts</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007/spendwise-ai" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                       View Code on GitHub ↗
                     </a>
                   </div>
@@ -131,61 +306,322 @@
               </div>
             </article>
 
-            <!-- ══════════════ PROJECT 2 ══════════════ -->
-            <article class="card" id="proj-2" style="padding:var(--s5);margin-bottom:var(--s4);">
-              <div style="display:grid;grid-template-columns:260px 1fr;gap:var(--s4);align-items:start;">
+            <!-- ══════════════ PROJECT 05: Saraswathi Kitchen ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-saraswathi" data-category="web" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-ecommerce" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  🍲
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 05 · Full-Stack E-Commerce (Nov 2026)</div>
+                    <span class="badge badge-live">Firebase Firestore · Live</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">Saraswathi Kitchen — Traditional Homemade E-Commerce Portal</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Modern e-commerce web storefront built for an authentic Tamil Nadu family business specializing in homemade thokkus, aromatic podis, health mixes, and vadagams.
+                    Includes customer login/registration with auto-filled checkout, shopping cart management, and dual cloud-local Firestore persistence.
+                  </p>
+                  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:var(--s3);margin-bottom:var(--s3);">
+                    <strong style="font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;">
+                      System Architecture &amp; Features
+                    </strong>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Google Cloud Firestore Integration
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Branded Customer Auth &amp; Order History
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Zero-Config Local Database Fallback
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> Bilingual Tamil / English UX Polish
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">JavaScript (ES6+)</span>
+                    <span class="tag">Firebase / Firestore</span>
+                    <span class="tag">Tailwind CSS</span>
+                    <span class="tag">HTML5</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007/saraswathi-kitchen" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View Code on GitHub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 06: Celestial Companion ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-celestial" data-category="ai 3d" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-3d" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  ✨
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 06 · 3D AI Computer Vision (Oct 2026)</div>
+                    <span class="badge badge-iot">Three.js · MediaPipe AI</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">Celestial Companion — Real-Time 3D Face-Tracking Avatar</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Interactive 3D character application built with <strong>React 19, Three.js, and MediaPipe Face Landmarker AI</strong>.
+                    Detects 468+ 3D facial landmarks at 60Hz directly in the browser via WebAssembly/WebGPU so the 3D avatar mirrors your head pitch, yaw, roll, smiles, blinks, and expressions in real time.
+                  </p>
+                  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:var(--s3);margin-bottom:var(--s3);">
+                    <strong style="font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;">
+                      System Architecture &amp; Features
+                    </strong>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> 468-Landmark 60Hz MediaPipe Tracking
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> 70/30 Dual-Bone Head/Neck Rigging
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> ACESFilmic Tone-Mapped Three.js Scene
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
+                        <span style="color:var(--green);font-weight:700;">✓</span> 100% Private Local In-Browser Inference
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">React 19</span>
+                    <span class="tag">Three.js</span>
+                    <span class="tag">MediaPipe AI</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Tailwind CSS 4</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View GitHub Profile ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 07: Operation Shadow Strike ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-shadowstrike" data-category="3d" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-game" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  🎯
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 07 · 3D WebGL Game (Oct 2026)</div>
+                    <span class="badge badge-iot">Three.js · Tactical FPS</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">Operation Shadow Strike — 3D Tactical FPS Engine</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    A browser-native 3D Tactical First-Person Shooter built from scratch with <strong>Three.js WebGL</strong> and <strong>Vite</strong>.
+                    Features custom tactical HUD crosshairs, pointer-lock FPS camera kinematics, dynamic menus, and smooth combat simulation physics.
+                  </p>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">Three.js</span>
+                    <span class="tag">WebGL</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Vite</span>
+                    <span class="tag">HUD Systems</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007/Operation-Shadow-Strike" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View Code on GitHub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 08: Zero-G Shooter & Aero-Drift ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-zerog" data-category="3d" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-game" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  🚀
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 08 · React Canvas Physics Games (Oct 2026)</div>
+                    <span class="badge badge-iot">React 19 · TypeScript</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">Zero-G Shooter &amp; Aero-Drift — 60FPS Arcade Engines</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Suite of high-framerate React 19 + TypeScript HTML5 Canvas games featuring multi-level campaign state machines,
+                    procedural starfields, upgrade shops, wave-clear telemetry, and persistent localStorage high-score managers.
+                  </p>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">React 19</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">HTML5 Canvas</span>
+                    <span class="tag">Tailwind CSS 4</span>
+                    <span class="tag">Game State Machine</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007/Shooting-Simulator" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View Shooting Simulator on GitHub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 09: GenZ Library ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-genz" data-category="web" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-library" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  ⚡
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 09 · Full-Stack Web Portal (Sep–Oct 2026)</div>
+                    <span class="badge badge-live">PHP 8 · MySQL / SQLite</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">GenZ Library — Smart Digital E-Library Portal</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Full-stack digital e-library portal for students and faculty featuring 50+ curated technical &amp; placement books,
+                    dynamic HTML5 Canvas cover generation, instant search, dual Dark/Light themes, encrypted authentication, and a universal MySQL/SQLite PDO engine.
+                  </p>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">PHP 8.x</span>
+                    <span class="tag">MySQL / SQLite3</span>
+                    <span class="tag">JavaScript (ES6+)</span>
+                    <span class="tag">Canvas API</span>
+                    <span class="tag">REST API Auth</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007/genz_library" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View Code on GitHub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 10: Global Speed+ ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-speed" data-category="systems" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-speed" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  ⚡
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 10 · Network Benchmarking Platform (Sep 2026)</div>
+                    <span class="badge badge-live">Node.js · Python · i18n</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">Global Speed+ — Enterprise Internet Speed Test</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Worldwide network bandwidth, latency, jitter, and packet-loss benchmarking platform featuring multi-tier GeoIP/ISP auto-detection,
+                    global edge-server latency selection, dynamic <code>Mbps</code>↔<code>Gbps</code> scaling, and native 10-language i18n support (including RTL Arabic).
+                  </p>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">GeoIP / ISP APIs</span>
+                    <span class="tag">10-Lang i18n</span>
+                    <span class="tag">HTML5 / CSS3</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007/Speed-" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View Code on GitHub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 11: SkyPulse Pro ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-weather" data-category="web systems" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-weather" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  🌦️
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 11 · Real-Time Weather &amp; Map UI (Oct 2026)</div>
+                    <span class="badge badge-live">Completed</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">SkyPulse Pro — Live Weather &amp; Windy Doppler Map</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Glassmorphic live weather telemetry and Doppler radar application delivering real-time atmospheric conditions,
+                    hourly/weekly forecasts, wind metrics, and interactive weather map overlays.
+                  </p>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Weather APIs</span>
+                    <span class="tag">Doppler Maps</span>
+                    <span class="tag">Glassmorphism CSS3</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007/SkyPlus-Pro" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View Code on GitHub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 12: EcoTrack AI ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-ecotrack" data-category="ai web" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-eco" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  🌱
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 12 · Hackathon Sustainability Platform (Sep 2026)</div>
+                    <span class="badge badge-iot">Gemini AI · Firebase</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">EcoTrack — Sustainability &amp; Carbon Footprint Tracker</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Full-stack hackathon web platform built with <strong>React 18, Firebase, Recharts, and Google Gemini AI</strong> to help users monitor daily activities,
+                    visualize carbon emissions, and receive AI-tailored sustainability recommendations.
+                  </p>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">React 18</span>
+                    <span class="tag">Google Gemini AI</span>
+                    <span class="tag">Firebase</span>
+                    <span class="tag">Recharts</span>
+                    <span class="tag">Vite</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View GitHub Profile ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 13: Spice Route ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-spiceroute" data-category="web" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
                 <div class="project-thumb thumb-restaurant" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🍽️
                 </div>
                 <div>
                   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                    <div class="project-num">Featured Project 02</div>
-                    <span class="badge badge-live">Completed · Full-Stack</span>
+                    <div class="project-num">Project 13 · Full-Stack Dining Platform (Aug 2026)</div>
+                    <span class="badge badge-live">Completed</span>
                   </div>
-                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">Restaurant Web Application with SQL</h2>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">Spice Route — Restaurant Web Application with SQL</h2>
                   <p style="margin-bottom:var(--s3);line-height:1.75;">
-                    A full-stack restaurant software platform offering end-to-end management for both customers and staff.
-                    Includes responsive menu discovery with item categories, live table booking, online cart and order placement,
-                    and a backend powered by SQL to maintain order status, customer history, and seating schedules.
+                    Full-stack Indian restaurant management and ordering portal featuring interactive category menus, live table reservations,
+                    cart state management, admin inventory controls, and SQL / Firebase database persistence.
                   </p>
-
-                  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:var(--s3);margin-bottom:var(--s3);">
-                    <strong style="font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;">
-                      System Architecture &amp; Features
-                    </strong>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Dynamic Menu Ordering
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Live Table Reservation
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Relational Schema
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Order Status Flow
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Responsive Layout
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Cart State Management
-                      </div>
-                    </div>
-                  </div>
-
                   <div class="project-tags" style="margin-bottom:var(--s3);">
-                    <span class="tag">SQL Database</span>
-                    <span class="tag">Web Application</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">SQL / Firebase</span>
                     <span class="tag">HTML5 / CSS3</span>
-                    <span class="tag">Relational Design</span>
-                    <span class="tag">Full-Stack</span>
+                    <span class="tag">Admin Dashboard</span>
                   </div>
-
                   <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
-                    <a href="https://github.com/Gouthamdc2007" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <a href="https://github.com/Gouthamdc2007/Spice-Route" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                       View Code on GitHub ↗
                     </a>
                   </div>
@@ -193,76 +629,74 @@
               </div>
             </article>
 
-            <!-- ══════════════ PROJECT 3 ══════════════ -->
-            <article class="card" id="proj-3" style="padding:var(--s5);">
-              <div style="display:grid;grid-template-columns:260px 1fr;gap:var(--s4);align-items:start;">
+            <!-- ══════════════ PROJECT 14: Attendance Portal ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-attendance" data-category="web systems" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
+                <div class="project-thumb thumb-library" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
+                  🎓
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div class="project-num">Project 14 · Campus Management Portal (Aug 2026)</div>
+                    <span class="badge badge-live">Vercel Deployed</span>
+                  </div>
+                  <h2 style="font-size:1.6rem;margin-bottom:.8rem;">Campus Attendance Portal</h2>
+                  <p style="margin-bottom:var(--s3);line-height:1.75;">
+                    Web-based student and faculty attendance tracking system designed for rapid daily roll-call logging,
+                    percentage analytics, and clean department-level record reporting.
+                  </p>
+                  <div class="project-tags" style="margin-bottom:var(--s3);">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">HTML5 / CSS3</span>
+                    <span class="tag">Vercel</span>
+                  </div>
+                  <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
+                    <a href="https://github.com/Gouthamdc2007/attendance-portal" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      View Code on GitHub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ══════════════ PROJECT 15: IoT AI Chatbot ══════════════ -->
+            <article class="card project-archive-card fade-up" id="proj-iot" data-category="ai systems" style="padding:var(--s5);">
+              <div class="proj-layout-grid">
                 <div class="project-thumb thumb-iot" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🤖
                 </div>
                 <div>
                   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                    <div class="project-num">Featured Project 03</div>
-                    <span class="badge badge-iot">IoT · AI · Hardware</span>
+                    <div class="project-num">Project 15 · Embedded Hardware &amp; NLP</div>
+                    <span class="badge badge-iot">IoT · AI · C/C++</span>
                   </div>
                   <h2 style="font-size:1.6rem;margin-bottom:.8rem;">IoT AI Chatbot for Bluetooth Hardware Control</h2>
                   <p style="margin-bottom:var(--s3);line-height:1.75;">
-                    An integrated hardware-software solution enabling natural language interaction with physical IoT devices.
-                    Users converse with a chatbot interface that parses spoken or typed intent using Python NLP and dispatches
-                    low-latency command packets over Bluetooth to embedded C/C++ microcontroller firmware.
+                    Integrated hardware-software solution enabling natural language voice/text control over Bluetooth-connected IoT hardware.
+                    Combines Python NLP intent parsing with low-latency embedded C/C++ microcontroller drivers.
                   </p>
-
-                  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:var(--s3);margin-bottom:var(--s3);">
-                    <strong style="font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;">
-                      System Architecture &amp; Features
-                    </strong>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Natural Language Parsing (NLP)
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Bluetooth Serial Protocol
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> C/C++ Firmware Driver
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Low-Latency Device Execution
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Conversational UI Interface
-                      </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);">
-                        <span style="color:var(--green);font-weight:700;">✓</span> Real-Time Hardware State Telemetry
-                      </div>
-                    </div>
-                  </div>
-
                   <div class="project-tags" style="margin-bottom:var(--s3);">
                     <span class="tag">Python</span>
                     <span class="tag">C</span>
                     <span class="tag">C++</span>
-                    <span class="tag">Bluetooth / BLE</span>
-                    <span class="tag">AI &amp; NLP</span>
-                    <span class="tag">IoT Automation</span>
+                    <span class="tag">Bluetooth / RFCOMM</span>
+                    <span class="tag">AI / NLP</span>
                   </div>
-
                   <div style="display:flex;gap:var(--s2);flex-wrap:wrap;">
                     <a href="https://github.com/Gouthamdc2007" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                      View Code on GitHub ↗
+                      View GitHub Profile ↗
                     </a>
                   </div>
                 </div>
               </div>
             </article>
 
-          </div>
         </div>
 
         <!-- CTA SECTION -->
         <div class="cta-banner fade-up" style="margin-top:2rem;">
-          <h2>Interested in working together on a project?</h2>
-          <p>I am open to new technical challenges, full-time positions, and freelance engagements.</p>
+          <h2>Interested in collaborating or hiring?</h2>
+          <p>I am open to Software Engineering, AI/ML Builder, and Full-Stack Web Developer roles.</p>
           <div class="cta-buttons">
             <a href="contact.html" class="btn btn-primary">Let's Discuss Your Project →</a>
           </div>
@@ -287,7 +721,7 @@
             <div class="nav-logo-mark">GK</div>
             <span class="nav-logo-text">Goutham <em>Kumar</em></span>
           </div>
-          <p>Software Developer specializing in Web Applications, Backend Architecture, and IoT.</p>
+          <p>Software Engineer specializing in Full-Stack Web Applications, AI Automation Agents, Quantitative FinTech, and SQL Systems.</p>
         </div>
         <div class="footer-col">
           <h4>Navigation</h4>
@@ -310,7 +744,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© <span class="footer-year">2024</span> <strong>Goutham Kumar SK</strong>. All rights reserved.</p>
+        <p class="footer-copy">© <span class="footer-year">2026</span> <strong>Goutham Kumar SK</strong>. All rights reserved.</p>
         <div class="socials">
           <a href="https://github.com/Gouthamdc2007" class="social-btn" target="_blank" rel="noopener" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
           <a href="https://www.linkedin.com/in/goutham-kumar-s-k-790884340/" class="social-btn" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -323,5 +757,3 @@
   <script src="main.js"></script>
 </body>
 </html>
-
-

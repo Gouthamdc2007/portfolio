@@ -4252,3 +4252,65 @@ textarea {
     gap: 2px;
   }
 }
+
+/* ================================================================
+   31. PROJECT CATEGORY FILTERS & THEME THUMBNAILS
+   ================================================================ */
+.thumb-fintech   { background: radial-gradient(circle at center, #064e3b 0%, #022c22 45%, #030712 100%); }
+.thumb-ai        { background: radial-gradient(circle at center, #312e81 0%, #1e1b4b 45%, #030712 100%); }
+.thumb-ecommerce { background: radial-gradient(circle at center, #7c2d12 0%, #431407 45%, #030712 100%); }
+.thumb-3d        { background: radial-gradient(circle at center, #581c87 0%, #3b0764 45%, #030712 100%); }
+.thumb-game      { background: radial-gradient(circle at center, #881337 0%, #4c0519 45%, #030712 100%); }
+.thumb-weather   { background: radial-gradient(circle at center, #0c4a6e 0%, #082f49 45%, #030712 100%); }
+.thumb-speed     { background: radial-gradient(circle at center, #164e63 0%, #083344 45%, #030712 100%); }
+.thumb-eco       { background: radial-gradient(circle at center, #14532d 0%, #052e16 45%, #030712 100%); }
+
+.project-filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: var(--s4);
+}
+
+.project-filter-btn {
+  font-family: var(--font-body);
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-x);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+  letter-spacing: 0.02em;
+}
+
+.project-filter-btn:hover,
+.project-filter-btn.active {
+  background: rgba(0, 242, 254, 0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.18);
+  transform: translateY(-2px);
+}
+
+.projects-explore-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--s5);
+}
+
+.proj-layout-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--s4);
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .proj-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
