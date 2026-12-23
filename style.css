@@ -4361,9 +4361,59 @@ textarea {
 /* ================================================================
    32. EXECUTIVE MONOCHROME + BENTO + LIGHT/DARK EDITORIAL OVERRIDES
    ================================================================ */
-/* Restore crisp native OS cursor & tone down heavy neon blobs */
-#cursor-dot, #cursor-ring {
-  display: none !important;
+/* Theme-Adaptive Magnetic Mouse Moving Animation (Dot + Elastic Ring + Spotlight Halo) */
+#cursor-dot, #cursor-ring, #cursor-aura {
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  border-radius: 50%;
+  pointer-events: none !important;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+#cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  z-index: 99999;
+  transition: width 0.16s ease, height 0.16s ease, opacity 0.2s ease;
+}
+#cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  z-index: 99998;
+  transition: width 0.22s var(--ease), height 0.22s var(--ease), border-color 0.2s, background 0.2s, opacity 0.2s ease;
+}
+#cursor-aura {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, var(--accent-light) 0%, transparent 70%);
+  z-index: 0;
+  filter: blur(22px);
+  transition: opacity 0.3s ease;
+}
+#cursor-dot.hovering {
+  width: 4px;
+  height: 4px;
+}
+#cursor-ring.hovering {
+  width: 52px;
+  height: 52px;
+  background: var(--accent-light);
+  box-shadow: 0 0 22px var(--accent-light);
+}
+#cursor-ring.clicking {
+  width: 24px;
+  height: 24px;
+  background: var(--accent-light);
+}
+@media (pointer: coarse), (hover: none) {
+  #cursor-dot, #cursor-ring, #cursor-aura {
+    display: none !important;
+  }
 }
 
 .bg-ambient-glow {

@@ -211,7 +211,8 @@
 
     let w = 0, h = 0;
     const mouse = { x: -9999, y: -9999 };
-    const particles = [];
+    const wParticles = [];
+    const trailParticles = [];
     const COUNT = window.innerWidth < 768 ? 28 : 52;
 
     function resize() {
@@ -223,6 +224,18 @@
     window.addEventListener('mousemove', (e) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      // Spawn smooth mouse-moving trail particles
+      for (let t = 0; t < 2; t++) {
+        trailParticles.push({
+          x: e.clientX + (Math.random() - 0.5) * 6,
+          y: e.clientY + (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1 - 0.25,
+          r: Math.random() * 2.2 + 1.0,
+          life: 1.0
+        });
+      }
+      if (trailParticles.length > 65) trailParticles.splice(0, trailParticles.length - 65);
     }, { passive: true });
     window.addEventListener('mouseleave', () => {
       mouse.x = -9999;
@@ -230,7 +243,7 @@
     });
 
     for (let i = 0; i < COUNT; i++) {
-      particles.push({
+      wParticles.push({
         x: Math.random() * w,
         y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.45,
@@ -244,23 +257,40 @@
       const color = (THEMES[currentTheme] && THEMES[currentTheme].color) || '#38bdf8';
       const alphaDot = currentTheme === 'light' ? 0.35 : 0.45;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      // Draw luminous mouse moving trail
+      for (let k = trailParticles.length - 1; k >= 0; k--) {
+        const tp = trailParticles[k];
+        tp.x += tp.vx;
+        tp.y += tp.vy;
+        tp.life -= 0.028;
+        if (tp.life <= 0) {
+          trailParticles.splice(k, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(tp.x, tp.y, tp.r * tp.life, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = tp.life * (currentTheme === 'light' ? 0.55 : 0.72);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < wParticles.length; i++) {
+        const p = wParticles[i];
         p.x += p.vx;
         p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
 
-        // Magnetic subtle repulsion/attraction around mouse
+        // Magnetic subtle attraction around mouse
         const dxm = mouse.x - p.x;
         const dym = mouse.y - p.y;
         const distM = Math.hypot(dxm, dym);
-        if (distM < 160) {
+        if (distM < 175) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.strokeStyle = color;
-          ctx.globalAlpha = (1 - distM / 160) * 0.32;
+          ctx.globalAlpha = (1 - distM / 175) * 0.38;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -271,8 +301,8 @@
         ctx.globalAlpha = alphaDot;
         ctx.fill();
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
+        for (let j = i + 1; j < wParticles.length; j++) {
+          const p2 = wParticles[j];
           const d = Math.hypot(p.x - p2.x, p.y - p2.y);
           if (d < 120) {
             ctx.beginPath();
@@ -291,7 +321,83 @@
     requestAnimationFrame(draw);
   })();
 
-  // ─── SPOTLIGHT + SUBTLE 3D TILT CARDS ──────────
+  // ─── MAGNETIC ELASTIC CURSOR + HALO AURA ────────
+  (function initMouseCursorAnimation() {
+    const isFine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (!isFine) return;
+
+    let dot = document.getElementById('cursor-dot');
+    let ring = document.getElementById('cursor-ring');
+    let aura = document.getElementById('cursor-aura');
+    if (!dot) { dot = document.createElement('div'); dot.id = 'cursor-dot'; dot.setAttribute('aria-hidden', 'true'); document.body.appendChild(dot); }
+    if (!ring) { ring = document.createElement('div'); ring.id = 'cursor-ring'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring); }
+    if (!aura) { aura = document.createElement('div'); aura.id = 'cursor-aura'; aura.setAttribute('aria-hidden', 'true'); document.body.appendChild(aura); }
+
+    let mx = -200, my = -200;
+    let rx = -200, ry = -200;
+    let ax = -200, ay = -200;
+    let visible = false;
+
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!visible) {
+        visible = true;
+        dot.style.opacity = '1';
+        ring.style.opacity = '0.85';
+        aura.style.opacity = '1';
+        rx = ax = mx;
+        ry = ay = my;
+      }
+      dot.style.left = mx + 'px';
+      dot.style.top = my + 'px';
+    }, { passive: true });
+
+    function tickCursor() {
+      if (visible) {
+        rx += (mx - rx) * 0.2;
+        ry += (my - ry) * 0.2;
+        ax += (mx - ax) * 0.08;
+        ay += (my - ay) * 0.08;
+        ring.style.left = rx + 'px';
+        ring.style.top = ry + 'px';
+        aura.style.left = ax + 'px';
+        aura.style.top = ay + 'px';
+      }
+      requestAnimationFrame(tickCursor);
+    }
+    requestAnimationFrame(tickCursor);
+
+    const interactiveSelector = 'a, button, .btn, .bento-card, .project-card, .cert-card, .skill-card-detailed, .stack-item-card, .service-tier-card, .term-chip, .theme-option';
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        dot.classList.add('hovering');
+        ring.classList.add('hovering');
+      }
+    }, { passive: true });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        dot.classList.remove('hovering');
+        ring.classList.remove('hovering');
+      }
+    }, { passive: true });
+    document.addEventListener('mousedown', () => ring.classList.add('clicking'));
+    document.addEventListener('mouseup', () => ring.classList.remove('clicking'));
+    document.addEventListener('mouseleave', () => {
+      dot.style.opacity = '0';
+      ring.style.opacity = '0';
+      aura.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', () => {
+      if (visible) {
+        dot.style.opacity = '1';
+        ring.style.opacity = '0.85';
+        aura.style.opacity = '1';
+      }
+    });
+  })();
+
+  // ─── SPOTLIGHT + SUBTLE 3D MOUSE PARALLAX TILT ──
   document.querySelectorAll('.spotlight-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -299,7 +405,13 @@
       const y = e.clientY - rect.top;
       card.style.setProperty('--mx', x + 'px');
       card.style.setProperty('--my', y + 'px');
+      const rx = ((y / rect.height) - 0.5) * -4;
+      const ry = ((x / rect.width) - 0.5) * 4;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
     }, { passive: true });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
   });
 
   // ─── GLOBAL COMMAND PALETTE (CTRL+K / CMD+K) ──
