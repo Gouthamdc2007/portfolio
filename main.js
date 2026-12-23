@@ -1,40 +1,79 @@
 /* ================================================
-   PORTFOLIO — main.js  v6 (Executive Monochrome UX)
-   Theme Switcher · Opt-In Sound · Spotlight · Resume Modal · Filters · FormSubmit
+   PORTFOLIO — main.js  v7 (Multi-Theme Interactive Studio)
+   5-Theme Switcher · Particle Canvas · Ctrl+K Palette · Live CLI · Sound FX
    ================================================ */
 
 (function () {
   'use strict';
 
-  // ─── LIGHT / DARK THEME ENGINE ──────────────────
+  // ─── 5-THEME INTERACTIVE ENGINE ─────────────────
+  const THEMES = {
+    obsidian: { label: 'Obsidian Pro', color: '#38bdf8' },
+    cyber:    { label: 'Cyber Aurora', color: '#00f2fe' },
+    matrix:   { label: 'Matrix Terminal', color: '#10b981' },
+    crimson:  { label: 'Crimson Velocity', color: '#ff2e63' },
+    light:    { label: 'Editorial Light', color: '#0284c7' }
+  };
+
   const rootEl = document.documentElement;
-  const savedTheme = localStorage.getItem('portfolio_theme') || 'dark';
-  rootEl.setAttribute('data-theme', savedTheme);
+  let currentTheme = localStorage.getItem('portfolio_theme') || 'obsidian';
+  if (!THEMES[currentTheme]) currentTheme = 'obsidian';
+  rootEl.setAttribute('data-theme', currentTheme);
 
-  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-  const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
-  function updateThemeButton(btn, theme) {
-    if (!btn) return;
-    btn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
-    btn.title = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+  function setTheme(themeKey) {
+    if (!THEMES[themeKey]) return;
+    currentTheme = themeKey;
+    rootEl.setAttribute('data-theme', themeKey);
+    localStorage.setItem('portfolio_theme', themeKey);
+    updateThemeUI();
+    playClickSound('nav');
   }
 
-  const themeBtn = document.getElementById('theme-toggle');
-  updateThemeButton(themeBtn, savedTheme);
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      rootEl.setAttribute('data-theme', next);
-      localStorage.setItem('portfolio_theme', next);
-      updateThemeButton(themeBtn, next);
-      playClickSound('nav');
+  function updateThemeUI() {
+    const labelEl = document.getElementById('active-theme-name');
+    if (labelEl) labelEl.textContent = THEMES[currentTheme].label;
+    document.querySelectorAll('.theme-option').forEach(opt => {
+      opt.classList.toggle('active', opt.dataset.setTheme === currentTheme);
     });
   }
 
-  // ─── OPT-IN AUDIO ENGINE (DEFAULT OFF FOR PROFESSIONAL UX) ──
+  // Dropdown picker controls
+  const themePickerBtn = document.getElementById('theme-picker-btn');
+  const themeMenu = document.getElementById('theme-menu');
+  updateThemeUI();
+
+  if (themePickerBtn && themeMenu) {
+    themePickerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      themeMenu.classList.toggle('open');
+    });
+    document.querySelectorAll('.theme-option').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setTheme(opt.dataset.setTheme);
+        themeMenu.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.theme-picker-wrap')) {
+        themeMenu.classList.remove('open');
+      }
+    });
+  }
+
+  // Legacy single-button fallback if present
+  const legacyThemeBtn = document.getElementById('theme-toggle');
+  if (legacyThemeBtn) {
+    legacyThemeBtn.addEventListener('click', () => {
+      const keys = Object.keys(THEMES);
+      const next = keys[(keys.indexOf(currentTheme) + 1) % keys.length];
+      setTheme(next);
+    });
+  }
+
+  // ─── INTERACTIVE AUDIO ENGINE (SUBTLE + 1-CLICK MUTE) ──
   let audioCtx = null;
-  let soundEnabled = localStorage.getItem('portfolio_sound') === 'on';
+  let soundEnabled = localStorage.getItem('portfolio_sound') !== 'off';
 
   const SOUND_OFF_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
   const SOUND_ON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
@@ -43,7 +82,7 @@
     if (!btn) return;
     btn.innerHTML = soundEnabled ? SOUND_ON_SVG : SOUND_OFF_SVG;
     btn.classList.toggle('active-sound', soundEnabled);
-    btn.title = soundEnabled ? 'UI Sound: On (Click to mute)' : 'UI Sound: Off (Click to enable)';
+    btn.title = soundEnabled ? 'Interactive Sound FX: On (Click to mute)' : 'Interactive Sound FX: Off (Click to enable)';
   }
 
   const soundBtn = document.getElementById('sound-toggle');
@@ -61,13 +100,9 @@
     if (!soundEnabled) return;
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) {
-        audioCtx = new AudioContextClass();
-      }
+      if (AudioContextClass) audioCtx = new AudioContextClass();
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   }
 
   function playProfileSound() {
@@ -80,11 +115,11 @@
       freqs.forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        const noteTime = now + (idx * 0.05);
+        const noteTime = now + (idx * 0.045);
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, noteTime);
         gain.gain.setValueAtTime(0.001, noteTime);
-        gain.gain.exponentialRampToValueAtTime(0.14, noteTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.11, noteTime + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.22);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -107,53 +142,320 @@
 
       if (soundType === 'button') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(720, now);
-        osc.frequency.exponentialRampToValueAtTime(420, now + 0.06);
-        gain.gain.setValueAtTime(0.16, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.frequency.setValueAtTime(700, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.05);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
         osc.start(now);
-        osc.stop(now + 0.07);
+        osc.stop(now + 0.06);
       } else if (soundType === 'nav') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(600, now);
-        osc.frequency.exponentialRampToValueAtTime(840, now + 0.05);
-        gain.gain.setValueAtTime(0.14, now);
+        osc.frequency.setValueAtTime(580, now);
+        osc.frequency.exponentialRampToValueAtTime(860, now + 0.05);
+        gain.gain.setValueAtTime(0.09, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
         osc.start(now);
         osc.stop(now + 0.06);
       } else {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(320, now + 0.05);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.frequency.setValueAtTime(500, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.04);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
         osc.start(now);
-        osc.stop(now + 0.06);
+        osc.stop(now + 0.05);
       }
     } catch (e) {}
   }
 
   window.addEventListener('pointerdown', (e) => {
-    if (!soundEnabled) return;
     const target = e.target;
     if (target.closest('#sound-toggle')) return;
-    if (target.closest('.bento-avatar, .hero-photo-wrap, .about-photo-container')) {
-      playProfileSound();
-    } else if (target.closest('button, .btn, .nav-cta')) {
-      playClickSound('button');
-    } else if (target.closest('.navbar a, .nav-mobile a')) {
-      playClickSound('nav');
+    if (soundEnabled) {
+      if (target.closest('.bento-avatar, .hero-photo-wrap, .about-photo-container')) {
+        playProfileSound();
+      } else if (target.closest('button, .btn, .nav-cta, .term-chip')) {
+        playClickSound('button');
+      } else if (target.closest('a, .card, .bento-card, .project-card')) {
+        playClickSound('nav');
+      } else {
+        playClickSound('click');
+      }
     }
   }, { capture: true, passive: true });
 
-  // ─── SUBTLE SPOTLIGHT CARD EFFECT ───────────────
+  // ─── CLICK RIPPLE WAVE ──────────────────────────
+  document.addEventListener('click', (e) => {
+    const ripple = document.createElement('div');
+    ripple.className = 'ripple';
+    const size = 44;
+    ripple.style.width = size + 'px';
+    ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - size / 2) + 'px';
+    ripple.style.top = (e.clientY - size / 2) + 'px';
+    document.body.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove());
+  });
+
+  // ─── INTERACTIVE PARTICLE CONSTELLATION CANVAS ──
+  (function initInteractiveCanvas() {
+    let canvas = document.getElementById('interactive-bg-canvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'interactive-bg-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.prepend(canvas);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0;
+    const mouse = { x: -9999, y: -9999 };
+    const particles = [];
+    const COUNT = window.innerWidth < 768 ? 28 : 52;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    for (let i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.6 + 0.8
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      const color = (THEMES[currentTheme] && THEMES[currentTheme].color) || '#38bdf8';
+      const alphaDot = currentTheme === 'light' ? 0.35 : 0.45;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+
+        // Magnetic subtle repulsion/attraction around mouse
+        const dxm = mouse.x - p.x;
+        const dym = mouse.y - p.y;
+        const distM = Math.hypot(dxm, dym);
+        if (distM < 160) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = (1 - distM / 160) * 0.32;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = alphaDot;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (d < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = (1 - d / 120) * (currentTheme === 'light' ? 0.12 : 0.16);
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  // ─── SPOTLIGHT + SUBTLE 3D TILT CARDS ──────────
   document.querySelectorAll('.spotlight-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
     }, { passive: true });
   });
+
+  // ─── GLOBAL COMMAND PALETTE (CTRL+K / CMD+K) ──
+  (function initCommandPalette() {
+    const actions = [
+      { title: 'Go to Home (Bento Overview)', tag: 'Page', run: () => location.href = 'index.html' },
+      { title: 'Go to Projects (15+ Builds & Search)', tag: 'Page', run: () => location.href = 'projects.html' },
+      { title: 'Go to About & Education Timeline', tag: 'Page', run: () => location.href = 'about.html' },
+      { title: 'Go to Skills & Tech Stack', tag: 'Page', run: () => location.href = 'skills.html' },
+      { title: 'Go to Certifications (20 Verified)', tag: 'Page', run: () => location.href = 'certificates.html' },
+      { title: 'Go to Services, Reviews & FAQ', tag: 'Page', run: () => location.href = 'services.html' },
+      { title: 'Go to Contact & Inquiry Form', tag: 'Page', run: () => location.href = 'contact.html' },
+      { title: 'Switch Theme: Obsidian Pro', tag: 'Theme', run: () => setTheme('obsidian') },
+      { title: 'Switch Theme: Cyber Aurora', tag: 'Theme', run: () => setTheme('cyber') },
+      { title: 'Switch Theme: Matrix Terminal', tag: 'Theme', run: () => setTheme('matrix') },
+      { title: 'Switch Theme: Crimson Velocity', tag: 'Theme', run: () => setTheme('crimson') },
+      { title: 'Switch Theme: Editorial Light', tag: 'Theme', run: () => setTheme('light') },
+      { title: 'Toggle Interactive Sound FX', tag: 'Action', run: () => { if (soundBtn) soundBtn.click(); } },
+      { title: 'Copy Email (gowtham57845@gmail.com)', tag: 'Action', run: () => { navigator.clipboard && navigator.clipboard.writeText('gowtham57845@gmail.com'); } },
+      { title: 'Open GitHub Profile (@Gouthamdc2007)', tag: 'External', run: () => window.open('https://github.com/Gouthamdc2007', '_blank', 'noopener') },
+      { title: 'Open LinkedIn Profile', tag: 'External', run: () => window.open('https://www.linkedin.com/in/goutham-kumar-s-k-790884340/', '_blank', 'noopener') }
+    ];
+
+    if (document.getElementById('resume-modal')) {
+      actions.unshift({
+        title: 'Open ATS Resume / Export PDF',
+        tag: 'Resume',
+        run: () => {
+          document.getElementById('resume-modal').classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'cmd-palette-overlay';
+    overlay.id = 'cmd-palette-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML = `
+      <div class="cmd-palette-box">
+        <div class="cmd-palette-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="cmd-palette-input" id="cmd-palette-input" placeholder="Type a command, page, or theme name..." autocomplete="off" />
+          <span class="cmd-item-tag">ESC</span>
+        </div>
+        <div class="cmd-palette-list" id="cmd-palette-list"></div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const inputEl = document.getElementById('cmd-palette-input');
+    const listEl  = document.getElementById('cmd-palette-list');
+
+    function renderList(filter) {
+      const q = (filter || '').toLowerCase();
+      listEl.innerHTML = '';
+      actions.filter(a => a.title.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q)).forEach(a => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item';
+        btn.innerHTML = `<span>${a.title}</span><span class="cmd-item-tag">${a.tag}</span>`;
+        btn.addEventListener('click', () => {
+          closeCmd();
+          a.run();
+        });
+        listEl.appendChild(btn);
+      });
+    }
+
+    function openCmd() {
+      overlay.classList.add('open');
+      renderList('');
+      inputEl.value = '';
+      setTimeout(() => inputEl.focus(), 30);
+    }
+    function closeCmd() {
+      overlay.classList.remove('open');
+    }
+
+    const triggerBtn = document.getElementById('cmd-k-trigger');
+    if (triggerBtn) triggerBtn.addEventListener('click', openCmd);
+
+    inputEl.addEventListener('input', () => renderList(inputEl.value));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCmd(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        overlay.classList.contains('open') ? closeCmd() : openCmd();
+      } else if (e.key === 'Escape' && overlay.classList.contains('open')) {
+        closeCmd();
+      }
+    });
+  })();
+
+  // ─── INTERACTIVE TERMINAL CLI (index.html) ─────
+  (function initInteractiveTerminal() {
+    const logEl = document.getElementById('term-output-log');
+    const cliInput = document.getElementById('term-cli-input');
+    const chips = document.querySelectorAll('.term-chip');
+    if (!logEl || !cliInput) return;
+
+    const RESPONSES = {
+      help: 'Available commands: <span class="t-key">whoami</span>, <span class="t-key">education</span>, <span class="t-key">projects</span>, <span class="t-key">skills</span>, <span class="t-key">certs</span>, <span class="t-key">contact</span>, <span class="t-key">theme cyber|matrix|crimson|light|obsidian</span>, <span class="t-key">clear</span>',
+      whoami: '<span class="t-val">Goutham Kumar SK</span> — Full-Stack Engineer &amp; AI Builder (Ex-Web Dev Intern @ NVSKZEN INSTITUTE PVT LTD)',
+      education: '• Present: B.E. CSE @ SKCET | • 2023–2026: Diploma in IT @ SDPC | • School: Naalanda Public School (CBSE 10th)',
+      projects: 'Flagships (15+ Total): <span class="t-val">BharatVest AI</span>, <span class="t-val">XEN AI AGENT</span>, <span class="t-val">LedgerPilot AI</span>, <span class="t-val">SpendWise</span>, <span class="t-val">Celestial Companion</span>, <span class="t-val">GenZ Library</span>, <span class="t-val">Saraswathi Kitchen</span>, <span class="t-val">3D WebGL Shooters</span>',
+      skills: 'Python · FastAPI · LangGraph · Ollama · XGBoost · React 19 · Next.js 16 · TypeScript · Node.js · PostgreSQL · MySQL · SQLite · Three.js · Java · PHP 8 · C/C++',
+      certs: '<span class="t-val">20 Verified Credentials</span>: AWS Cloud Practitioner, DevOps on AWS, Deloitte Cyber, TATA, IBM SkillsBuild, Infosys GenAI, GUVI x HCL, Microsoft Digital Skills',
+      contact: 'Email: <span class="t-val">gowtham57845@gmail.com</span> | GitHub: <span class="t-val">github.com/Gouthamdc2007</span> | Response Time: &lt;24h'
+    };
+
+    function runCmd(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === 'clear') {
+        logEl.innerHTML = '';
+        return;
+      }
+      const line = document.createElement('div');
+      line.innerHTML = `<span class="t-prompt">goutham@dev:~$</span> <span class="t-cmd">${cmd}</span>`;
+      logEl.appendChild(line);
+
+      const out = document.createElement('div');
+      out.className = 't-output';
+      if (cmd.startsWith('theme ')) {
+        const th = cmd.replace('theme ', '').trim();
+        if (THEMES[th]) {
+          setTheme(th);
+          out.innerHTML = `Theme switched to <span class="t-val">${THEMES[th].label}</span>.`;
+        } else {
+          out.textContent = 'Unknown theme. Try: obsidian, cyber, matrix, crimson, or light.';
+        }
+      } else if (RESPONSES[cmd]) {
+        out.innerHTML = RESPONSES[cmd];
+      } else {
+        out.innerHTML = `Command not found: ${cmd}. Type <span class="t-key">help</span> to list commands.`;
+      }
+      logEl.appendChild(out);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        runCmd(chip.dataset.cmd || chip.textContent);
+      });
+    });
+
+    cliInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runCmd(cliInput.value);
+        cliInput.value = '';
+      }
+    });
+  })();
 
   // ─── FAQ ACCORDION LOGIC ──────────────────────
   document.querySelectorAll('.faq-question').forEach(btn => {
@@ -354,7 +656,6 @@
     });
   }
 
-  // 1-Click Copy Email
   document.querySelectorAll('.copy-email-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -390,7 +691,6 @@
     });
   });
 
-  // Live IST Time in Status Console
   const istTimeEl = document.getElementById('live-ist-time');
   if (istTimeEl) {
     function updateIST() {

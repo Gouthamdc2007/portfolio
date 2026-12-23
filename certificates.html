@@ -88,8 +88,25 @@
         <li><a href="contact.html" class="nav-cta">Contact</a></li>
       </ul>
       <div class="nav-right-controls">
-        <button class="icon-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle Light/Dark theme" title="Toggle Light/Dark Theme"></button>
-        <button class="icon-toggle-btn" id="sound-toggle" type="button" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound"></button>
+        <button class="cmd-k-btn" id="cmd-k-trigger" type="button" aria-label="Open Command Palette" title="Command Palette (Ctrl+K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-k-label">Ctrl+K</span>
+        </button>
+        <div class="theme-picker-wrap">
+          <button class="theme-picker-btn" id="theme-picker-btn" type="button" aria-label="Choose Color Theme" title="Switch Theme">
+            <span class="theme-swatch-dot" aria-hidden="true"></span>
+            <span class="theme-label-text" id="active-theme-name">Obsidian Pro</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme Options">
+            <button type="button" class="theme-option" data-set-theme="obsidian"><span class="theme-option-left"><span class="theme-dot" style="background:#38bdf8;"></span>Obsidian Pro</span><span>✓</span></button>
+            <button type="button" class="theme-option" data-set-theme="cyber"><span class="theme-option-left"><span class="theme-dot" style="background:#00f2fe;"></span>Cyber Aurora</span><span>✦</span></button>
+            <button type="button" class="theme-option" data-set-theme="matrix"><span class="theme-option-left"><span class="theme-dot" style="background:#10b981;"></span>Matrix Terminal</span><span>>_</span></button>
+            <button type="button" class="theme-option" data-set-theme="crimson"><span class="theme-option-left"><span class="theme-dot" style="background:#ff2e63;"></span>Crimson Velocity</span><span>⚡</span></button>
+            <button type="button" class="theme-option" data-set-theme="light"><span class="theme-option-left"><span class="theme-dot" style="background:#e2e8f0;border:1px solid #94a3b8;"></span>Editorial Light</span><span>☀</span></button>
+          </div>
+        </div>
+        <button class="icon-toggle-btn" id="sound-toggle" type="button" aria-label="Toggle Interactive Sound FX" title="Toggle Sound FX"></button>
         <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>

@@ -35,12 +35,25 @@
         <li><a href="contact.html" class="nav-cta">Contact</a></li>
       </ul>
       <div class="nav-right-controls">
-        <button class="icon-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle Light/Dark theme" title="Toggle Light/Dark Theme">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <button class="cmd-k-btn" id="cmd-k-trigger" type="button" aria-label="Open Command Palette" title="Command Palette (Ctrl+K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-k-label">Ctrl+K</span>
         </button>
-        <button class="icon-toggle-btn" id="sound-toggle" type="button" aria-label="Toggle UI Sound Effects" title="UI Sound: Off (Click to enable)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-        </button>
+        <div class="theme-picker-wrap">
+          <button class="theme-picker-btn" id="theme-picker-btn" type="button" aria-label="Choose Color Theme" title="Switch Theme">
+            <span class="theme-swatch-dot" aria-hidden="true"></span>
+            <span class="theme-label-text" id="active-theme-name">Obsidian Pro</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme Options">
+            <button type="button" class="theme-option" data-set-theme="obsidian"><span class="theme-option-left"><span class="theme-dot" style="background:#38bdf8;"></span>Obsidian Pro</span><span>✓</span></button>
+            <button type="button" class="theme-option" data-set-theme="cyber"><span class="theme-option-left"><span class="theme-dot" style="background:#00f2fe;"></span>Cyber Aurora</span><span>✦</span></button>
+            <button type="button" class="theme-option" data-set-theme="matrix"><span class="theme-option-left"><span class="theme-dot" style="background:#10b981;"></span>Matrix Terminal</span><span>>_</span></button>
+            <button type="button" class="theme-option" data-set-theme="crimson"><span class="theme-option-left"><span class="theme-dot" style="background:#ff2e63;"></span>Crimson Velocity</span><span>⚡</span></button>
+            <button type="button" class="theme-option" data-set-theme="light"><span class="theme-option-left"><span class="theme-dot" style="background:#e2e8f0;border:1px solid #94a3b8;"></span>Editorial Light</span><span>☀</span></button>
+          </div>
+        </div>
+        <button class="icon-toggle-btn" id="sound-toggle" type="button" aria-label="Toggle Interactive Sound FX" title="Toggle Sound FX"></button>
         <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -631,25 +644,40 @@
             <span class="tdot tdot-yellow"></span>
             <span class="tdot tdot-green"></span>
           </div>
-          <span class="terminal-title">bash — goutham@devbox ~ profile.json</span>
-          <span class="terminal-status-indicator">● Active</span>
+          <span class="terminal-title">interactive bash — goutham@devbox ~ try typing "help" or clicking a command</span>
+          <span class="terminal-status-indicator">● Interactive</span>
         </div>
         <div class="terminal-body">
-          <div><span class="t-prompt">goutham@dev:~$</span> <span class="t-cmd">cat developer_profile.json</span></div>
-          <div class="t-output">{</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-val">"Goutham Kumar SK"</span>,</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"education_present"</span>: <span class="t-val">"B.E. CSE @ Sri Krishna College of Engineering &amp; Technology"</span>,</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"diploma"</span>: <span class="t-val">"Diploma in Information Technology (2023-2026) @ Sri Durgadevi Polytechnic College"</span>,</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"school_10th"</span>: <span class="t-val">"Class 10th (CBSE) @ Naalanda Public School"</span>,</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"experience"</span>: <span class="t-val">"Web Developer (Intern) @ NVSKZEN INSTITUTE PVT LTD"</span>,</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"certifications"</span>: <span class="t-val">"20 Verified Certificates (AWS, Deloitte, TATA, IBM, Infosys, GUVI x HCL, Microsoft)"</span>,</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"stack"</span>: [<span class="t-val">"Python"</span>, <span class="t-val">"FastAPI"</span>, <span class="t-val">"React/Next.js"</span>, <span class="t-val">"TypeScript"</span>, <span class="t-val">"LangGraph"</span>, <span class="t-val">"SQL/PostgreSQL"</span>, <span class="t-val">"Node.js"</span>, <span class="t-val">"Three.js"</span>, <span class="t-val">"Java"</span>, <span class="t-val">"PHP"</span>],</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-val">"Immediate joiner — Open for Full-Time, Internship &amp; Freelance roles"</span></div>
-          <div class="t-output">}</div>
+          <div class="terminal-quick-cmds" aria-label="Quick terminal commands">
+            <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+            <button type="button" class="term-chip" data-cmd="projects">projects</button>
+            <button type="button" class="term-chip" data-cmd="skills">skills</button>
+            <button type="button" class="term-chip" data-cmd="education">education</button>
+            <button type="button" class="term-chip" data-cmd="certs">certs</button>
+            <button type="button" class="term-chip" data-cmd="theme cyber">theme cyber</button>
+            <button type="button" class="term-chip" data-cmd="theme matrix">theme matrix</button>
+            <button type="button" class="term-chip" data-cmd="theme crimson">theme crimson</button>
+            <button type="button" class="term-chip" data-cmd="clear">clear</button>
+          </div>
+          <div class="term-output-log" id="term-output-log">
+            <div><span class="t-prompt">goutham@dev:~$</span> <span class="t-cmd">cat developer_profile.json</span></div>
+            <div class="t-output">{</div>
+            <div class="t-output">&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-val">"Goutham Kumar SK"</span>,</div>
+            <div class="t-output">&nbsp;&nbsp;<span class="t-key">"education_present"</span>: <span class="t-val">"B.E. CSE @ Sri Krishna College of Engineering &amp; Technology"</span>,</div>
+            <div class="t-output">&nbsp;&nbsp;<span class="t-key">"diploma"</span>: <span class="t-val">"Diploma in Information Technology (2023-2026) @ Sri Durgadevi Polytechnic College"</span>,</div>
+            <div class="t-output">&nbsp;&nbsp;<span class="t-key">"school_10th"</span>: <span class="t-val">"Class 10th (CBSE) @ Naalanda Public School"</span>,</div>
+            <div class="t-output">&nbsp;&nbsp;<span class="t-key">"experience"</span>: <span class="t-val">"Web Developer (Intern) @ NVSKZEN INSTITUTE PVT LTD"</span>,</div>
+            <div class="t-output">&nbsp;&nbsp;<span class="t-key">"certifications"</span>: <span class="t-val">"20 Verified Certificates (AWS, Deloitte, TATA, IBM, Infosys, GUVI x HCL, Microsoft)"</span>,</div>
+            <div class="t-output">&nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-val">"Immediate joiner — Open for Full-Time, Internship &amp; Freelance roles"</span></div>
+            <div class="t-output">}</div>
+          </div>
+          <div class="term-input-row">
+            <span class="t-prompt">goutham@dev:~$</span>
+            <input type="text" id="term-cli-input" class="term-input" placeholder="Type command (e.g. help, projects, theme matrix) and press Enter..." autocomplete="off" aria-label="Interactive portfolio terminal input" />
+          </div>
         </div>
       </div>
-
-      <div class="cta-banner spotlight-card fade-up">
+            <div class="cta-banner spotlight-card fade-up">
         <div class="section-tag" style="margin-bottom:0.8rem;">Open to Opportunities</div>
         <h2>Ready to build something remarkable?</h2>
         <p>Whether you're hiring for Full-Stack / AI Engineering roles or looking to ship a custom product, my inbox is open.</p>
