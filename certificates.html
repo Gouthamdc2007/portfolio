@@ -42,6 +42,8 @@
     .cert-issuer-tag.officemaster{color:#10b981;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)}
     .cert-issuer-tag.vaultofcodes{color:#ef4444;border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.08)}
     .cert-issuer-tag.alison{color:#22c55e;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
+    .cert-issuer-tag.guvi{color:#10b981;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)}
+    .cert-issuer-tag.gov{color:#f59e0b;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.08)}
     .cert-date-badge{font-size:.68rem;color:var(--text-muted);letter-spacing:.04em}
     .cert-name{font-size:1rem;font-weight:700;color:var(--text-primary);line-height:1.35;margin-bottom:.45rem}
     .cert-desc{font-size:.8rem;color:var(--text-secondary);line-height:1.55;margin-bottom:var(--s2)}
@@ -102,15 +104,15 @@
       <h1 class="certs-title">My <em>Certifications</em></h1>
       <p class="certs-subtitle">Industry-recognized credentials across Cloud Computing, Cybersecurity, AI, JavaScript, and Data Science — earned from globally renowned organizations.</p>
       <div class="certs-stats">
-        <div class="certs-stat"><span class="certs-stat-num">17</span><span class="certs-stat-label">Certificates</span></div>
-        <div class="certs-stat"><span class="certs-stat-num">12</span><span class="certs-stat-label">Issuers</span></div>
+        <div class="certs-stat"><span class="certs-stat-num">20</span><span class="certs-stat-label">Certificates</span></div>
+        <div class="certs-stat"><span class="certs-stat-num">16</span><span class="certs-stat-label">Issuers</span></div>
         <div class="certs-stat"><span class="certs-stat-num">6</span><span class="certs-stat-label">Key Domains</span></div>
         <div class="certs-stat"><span class="certs-stat-num">2026</span><span class="certs-stat-label">Active &amp; Current</span></div>
       </div>
     </section>
     <div class="container fade-up">
       <div class="cert-filters">
-        <button class="cert-filter-btn active" data-filter="all">All (17)</button>
+        <button class="cert-filter-btn active" data-filter="all">All (20)</button>
         <button class="cert-filter-btn" data-filter="cloud">☁️ Cloud</button>
         <button class="cert-filter-btn" data-filter="cyber">🔐 Cybersecurity</button>
         <button class="cert-filter-btn" data-filter="ai">🤖 AI &amp; Data</button>
@@ -355,6 +357,48 @@
           <div class="cert-actions">
             <button class="cert-btn cert-btn-view" onclick="openCertLightbox(this.closest('.cert-card'))">👁 View</button>
             <a class="cert-btn cert-btn-dl" href="certificates/cert-excel.pdf" download>⬇ Download</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 18. GUVI x HCL Data Analytics -->
+      <div class="cert-card" data-category="ai" data-title="Master the Tools of Data Analytics: Excel, Power BI &amp; Tableau — GUVI x HCL" data-file="certificates/cert-guvi-hcl-data.png" data-type="img">
+        <img class="cert-preview" src="certificates/cert-guvi-hcl-data.png" alt="GUVI HCL Data Analytics Certificate" loading="lazy" onclick="openCertLightbox(this.closest('.cert-card'))" />
+        <div class="cert-body">
+          <div class="cert-issuer-row"><span class="cert-issuer-tag guvi">GUVI x HCL</span><span class="cert-date-badge">Aug 2025</span></div>
+          <h3 class="cert-name">Master the Tools of Data Analytics</h3>
+          <p class="cert-desc">GUVI &amp; HCL certification covering hands-on data analytics, KPI modeling, and business intelligence dashboards in Excel, Power BI &amp; Tableau.</p>
+          <div class="cert-actions">
+            <button class="cert-btn cert-btn-view" onclick="openCertLightbox(this.closest('.cert-card'))">👁 View</button>
+            <a class="cert-btn cert-btn-dl" href="certificates/cert-guvi-hcl-data.png" download>⬇ Download</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 19. Alison DevOps Fundamentals -->
+      <div class="cert-card" data-category="devops" data-title="DevOps Fundamentals (CPD Certified) — Alison" data-file="certificates/cert-alison-devops.jpg" data-type="img">
+        <img class="cert-preview" src="certificates/cert-alison-devops.jpg" alt="Alison DevOps Fundamentals Certificate" loading="lazy" onclick="openCertLightbox(this.closest('.cert-card'))" />
+        <div class="cert-body">
+          <div class="cert-issuer-row"><span class="cert-issuer-tag alison">Alison · CPD</span><span class="cert-date-badge">ID: 6004-44459001</span></div>
+          <h3 class="cert-name">DevOps Fundamentals</h3>
+          <p class="cert-desc">CPD-certified DevOps foundation covering continuous integration, deployment automation, version control workflows, and team DevOps culture.</p>
+          <div class="cert-actions">
+            <button class="cert-btn cert-btn-view" onclick="openCertLightbox(this.closest('.cert-card'))">👁 View</button>
+            <a class="cert-btn cert-btn-dl" href="certificates/cert-alison-devops.jpg" download>⬇ Download</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20. Har Ghar Tiranga (Ministry of Culture) -->
+      <div class="cert-card" data-category="pro" data-title="Har Ghar Tiranga Campaign 2025 — Ministry of Culture, Govt. of India" data-file="certificates/cert-har-ghar-tiranga.png" data-type="img">
+        <img class="cert-preview" src="certificates/cert-har-ghar-tiranga.png" alt="Ministry of Culture Certificate of Appreciation" loading="lazy" onclick="openCertLightbox(this.closest('.cert-card'))" />
+        <div class="cert-body">
+          <div class="cert-issuer-row"><span class="cert-issuer-tag gov">Ministry of Culture</span><span class="cert-date-badge">Aug 2025</span></div>
+          <h3 class="cert-name">Har Ghar Tiranga Campaign 2025</h3>
+          <p class="cert-desc">Certificate of Appreciation presented by the Ministry of Culture, Government of India, recognizing civic participation in the 2025 campaign.</p>
+          <div class="cert-actions">
+            <button class="cert-btn cert-btn-view" onclick="openCertLightbox(this.closest('.cert-card'))">👁 View</button>
+            <a class="cert-btn cert-btn-dl" href="certificates/cert-har-ghar-tiranga.png" download>⬇ Download</a>
           </div>
         </div>
       </div>
