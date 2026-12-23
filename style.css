@@ -10,46 +10,49 @@
    1. DESIGN TOKENS & SYSTEM VARIABLES
    ================================================================ */
 :root {
-  /* Color Palette - Deep Space & Cyber Accents */
-  --bg:              #030712; /* Deep Void Black */
-  --bg-deep:         #02040a;
-  --bg-surface:      rgba(10, 16, 31, 0.75);
-  --bg-card:         rgba(13, 22, 44, 0.55);
-  --bg-card-hover:   rgba(18, 30, 60, 0.75);
-  --bg-card-solid:   #0b1329;
-  --bg-input:        rgba(6, 11, 24, 0.85);
+  /* Executive Monochrome Palette — Linear / Vercel Dark Default */
+  --bg:              #09090b;
+  --bg-deep:         #050507;
+  --bg-surface:      rgba(17, 17, 20, 0.88);
+  --bg-card:         #111114;
+  --bg-card-hover:   #18181b;
+  --bg-card-solid:   #111114;
+  --bg-input:        #0c0c0f;
   --bg-glass:        rgba(255, 255, 255, 0.03);
-  
-  /* Text Tones */
-  --text:            #f8fafc; /* Crisp Pure White */
-  --text-muted:      #94a3b8; /* Slate Gray */
-  --text-dim:        #64748b; /* Cool Gray */
+
+  /* Text Hierarchy */
+  --text:            #f4f4f5;
+  --text-muted:      #a1a1aa;
+  --text-dim:        #71717a;
   --text-bright:     #ffffff;
-  
-  /* Glass Borders */
-  --border:          rgba(56, 189, 248, 0.12);
-  --border-subtle:   rgba(255, 255, 255, 0.06);
-  --border-bright:   rgba(56, 189, 248, 0.35);
-  --border-glow:     rgba(0, 242, 254, 0.45);
-  
-  /* Futuristic Accents & Neons */
-  --accent:          #00f2fe; /* Electric Cyan */
-  --accent-blue:     #38bdf8; /* Sky Blue */
-  --accent-indigo:   #6366f1; /* Digital Indigo */
-  --accent-purple:   #a855f7; /* Neon Violet */
-  --accent-green:    #10b981; /* Matrix Emerald */
-  --accent-amber:    #f59e0b; /* Solar Gold */
-  
-  --accent-light:    rgba(0, 242, 254, 0.08);
-  --accent-mid:      rgba(6, 182, 212, 0.3);
-  --accent-hover:    #38e1ff;
-  
-  /* Glow Effects */
-  --glow-cyan:       0 0 25px rgba(0, 242, 254, 0.28), 0 0 60px rgba(0, 242, 254, 0.12);
-  --glow-indigo:     0 0 30px rgba(99, 102, 241, 0.25), 0 0 70px rgba(99, 102, 241, 0.1);
-  --glow-purple:     0 0 25px rgba(168, 85, 247, 0.25);
-  --glow-box:        inset 0 1px 1px 0 rgba(255, 255, 255, 0.12), 0 12px 40px -10px rgba(0, 0, 0, 0.7);
-  --glow-box-hover:  inset 0 1px 1px 0 rgba(255, 255, 255, 0.2), 0 20px 50px -12px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 242, 254, 0.18);
+
+  /* Hairline Borders */
+  --border:          rgba(255, 255, 255, 0.09);
+  --border-subtle:   rgba(255, 255, 255, 0.05);
+  --border-bright:   rgba(255, 255, 255, 0.22);
+  --border-glow:     rgba(56, 189, 248, 0.45);
+
+  /* Restrained Accents */
+  --accent:          #38bdf8;
+  --accent-blue:     #38bdf8;
+  --accent-indigo:   #818cf8;
+  --accent-purple:   #a78bfa;
+  --accent-green:    #10b981;
+  --accent-amber:    #f59e0b;
+  --green:           #10b981;
+  --amber:           #f59e0b;
+  --amber-light:     rgba(245, 158, 11, 0.12);
+
+  --accent-light:    rgba(56, 189, 248, 0.1);
+  --accent-mid:      rgba(56, 189, 248, 0.28);
+  --accent-hover:    #7dd3fc;
+
+  /* Subtle Surface Shadows */
+  --glow-cyan:       0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -6px rgba(56, 189, 248, 0.18);
+  --glow-indigo:     0 8px 24px -6px rgba(99, 102, 241, 0.2);
+  --glow-purple:     0 8px 24px -6px rgba(167, 139, 250, 0.18);
+  --glow-box:        0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  --glow-box-hover:  0 2px 6px rgba(0, 0, 0, 0.5), 0 18px 40px -12px rgba(0, 0, 0, 0.85);
 
   /* Typography */
   --font-head:       'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -62,21 +65,60 @@
   --s3: 1.5rem;
   --s4: 2rem;
   --s5: 3.25rem;
-  --s6: 6rem;
+  --s6: 5.5rem;
 
   --max-w:           1200px;
-  --nav-h:           76px;
+  --nav-h:           72px;
   --radius-xs:       6px;
   --radius-s:        10px;
-  --radius-m:        16px;
-  --radius-l:        24px;
+  --radius-m:        14px;
+  --radius-l:        20px;
   --radius-x:        9999px;
 
-  /* Transitions */
   --ease:            cubic-bezier(0.16, 1, 0.3, 1);
-  --dur:             0.28s;
+  --dur:             0.22s;
 }
 
+/* Editorial Light Theme */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg:              #fafafa;
+  --bg-deep:         #f4f4f5;
+  --bg-surface:      rgba(255, 255, 255, 0.94);
+  --bg-card:         #ffffff;
+  --bg-card-hover:   #f4f4f5;
+  --bg-card-solid:   #ffffff;
+  --bg-input:        #ffffff;
+  --bg-glass:        rgba(9, 9, 11, 0.02);
+
+  --text:            #18181b;
+  --text-muted:      #52525b;
+  --text-dim:        #71717a;
+  --text-bright:     #09090b;
+
+  --border:          rgba(9, 9, 11, 0.1);
+  --border-subtle:   rgba(9, 9, 11, 0.06);
+  --border-bright:   rgba(9, 9, 11, 0.22);
+  --border-glow:     rgba(2, 132, 199, 0.35);
+
+  --accent:          #0284c7;
+  --accent-blue:     #0284c7;
+  --accent-indigo:   #4f46e5;
+  --accent-purple:   #7c3aed;
+  --accent-green:    #059669;
+  --accent-amber:    #d97706;
+  --green:           #059669;
+  --amber:           #d97706;
+
+  --accent-light:    rgba(2, 132, 199, 0.08);
+  --accent-mid:      rgba(2, 132, 199, 0.22);
+  --accent-hover:    #0369a1;
+
+  --glow-cyan:       0 2px 12px -2px rgba(2, 132, 199, 0.2);
+  --glow-indigo:     0 4px 16px -4px rgba(79, 70, 229, 0.15);
+  --glow-box:        0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px -8px rgba(0, 0, 0, 0.06);
+  --glow-box-hover:  0 4px 12px rgba(0, 0, 0, 0.08), 0 16px 32px -12px rgba(0, 0, 0, 0.1);
+}
 /* ================================================================
    2. GLOBAL RESET & BASE STYLING
    =============================================================== */
@@ -4313,4 +4355,609 @@ textarea {
   .proj-layout-grid {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ================================================================
+   32. EXECUTIVE MONOCHROME + BENTO + LIGHT/DARK EDITORIAL OVERRIDES
+   ================================================================ */
+/* Restore crisp native OS cursor & tone down heavy neon blobs */
+#cursor-dot, #cursor-ring {
+  display: none !important;
+}
+
+.bg-ambient-glow {
+  opacity: 0.22 !important;
+  filter: blur(160px) !important;
+}
+[data-theme="light"] .bg-ambient-glow {
+  opacity: 0.1 !important;
+}
+
+body::before {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.05) 0%, transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px) !important;
+}
+[data-theme="light"] body::before {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.06) 0%, transparent 55%),
+    linear-gradient(rgba(9, 9, 11, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(9, 9, 11, 0.03) 1px, transparent 1px) !important;
+}
+
+/* Navbar & Controls */
+.navbar {
+  background: rgba(9, 9, 11, 0.78) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+[data-theme="light"] .navbar {
+  background: rgba(250, 250, 250, 0.86) !important;
+}
+.nav-links {
+  background: var(--bg-glass) !important;
+  border-color: var(--border) !important;
+}
+.nav-links a {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+}
+.nav-links a.active {
+  background: var(--accent-light) !important;
+  border: 1px solid var(--border-glow) !important;
+  box-shadow: none !important;
+}
+.nav-links .nav-cta {
+  background: var(--text-bright) !important;
+  color: var(--bg) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--text-bright) !important;
+}
+.nav-links .nav-cta:hover {
+  opacity: 0.9;
+  box-shadow: var(--glow-cyan) !important;
+}
+
+.nav-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-x);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--dur) var(--ease);
+  cursor: pointer;
+}
+.icon-toggle-btn:hover {
+  border-color: var(--border-bright);
+  color: var(--text-bright);
+  background: var(--bg-card-hover);
+}
+.icon-toggle-btn.active-sound {
+  color: var(--accent);
+  border-color: var(--border-glow);
+  background: var(--accent-light);
+}
+
+.nav-mobile {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.nav-hamburger span {
+  box-shadow: none !important;
+}
+
+/* Primary & Outline Buttons — Crisp Monochrome / Sky */
+.btn-primary {
+  background: var(--text-bright) !important;
+  color: var(--bg) !important;
+  border: 1px solid var(--text-bright) !important;
+  box-shadow: none !important;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+  box-shadow: var(--glow-cyan) !important;
+  color: var(--bg) !important;
+}
+.btn-outline {
+  background: var(--bg-card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-bright) !important;
+}
+.btn-outline:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: var(--accent-light) !important;
+}
+
+/* Unify Surfaces Across Dark & Light Themes + Subtle Radial Spotlight */
+.card, .project-card, .skill-card-detailed, .skill-envelope-card,
+.achievement-card, .service-tier-card, .why-me-card, .testimonial-card,
+.channel-card-modern, .terminal-form-wrap, .social-channel-card,
+.contact-status-console, .guarantee-card, .about-quick-card, .stat-box,
+.stats-banner, .workflow-step, .faq-item, .cta-banner, .recruiter-hud-banner,
+.proof-matrix-wrap {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--glow-box) !important;
+  backdrop-filter: blur(12px) !important;
+  position: relative;
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(450px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.09), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover, .project-card:hover, .skill-card-detailed:hover,
+.service-tier-card:hover, .why-me-card:hover, .testimonial-card:hover,
+.channel-card-modern:hover, .social-channel-card:hover {
+  border-color: var(--border-bright) !important;
+  box-shadow: var(--glow-box-hover) !important;
+}
+
+/* Light Theme Text & Inner Surface Fixes */
+[data-theme="light"] .tier-features-list li,
+[data-theme="light"] .case-study-desc,
+[data-theme="light"] .star-cell-desc,
+[data-theme="light"] .testimonial-quote,
+[data-theme="light"] .form-group input,
+[data-theme="light"] .form-group textarea,
+[data-theme="light"] .form-group select {
+  color: var(--text) !important;
+}
+[data-theme="light"] .case-study-box,
+[data-theme="light"] .star-cell,
+[data-theme="light"] .proof-matrix-table th,
+[data-theme="light"] .terminal-window,
+[data-theme="light"] .terminal-header,
+[data-theme="light"] .terminal-form-header {
+  background: var(--bg-deep) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="light"] .terminal-body,
+[data-theme="light"] .t-cmd,
+[data-theme="light"] .t-output {
+  color: var(--text) !important;
+}
+[data-theme="light"] .tier-btn-featured {
+  color: #ffffff !important;
+}
+[data-theme="light"] .tag,
+[data-theme="light"] .skill-pill {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  border-color: var(--border-glow) !important;
+}
+[data-theme="light"] .nav-logo-mark {
+  color: #ffffff !important;
+}
+[data-theme="light"] .footer {
+  background: var(--bg-deep) !important;
+  border-top: 1px solid var(--border) !important;
+}
+[data-theme="light"] .cert-card,
+[data-theme="light"] .certs-stat {
+  background: #ffffff !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+[data-theme="light"] .cert-name { color: var(--text-bright) !important; }
+[data-theme="light"] .cert-desc { color: var(--text-muted) !important; }
+[data-theme="light"] .cert-btn-dl { color: var(--text) !important; border-color: var(--border-bright) !important; }
+
+/* ================================================================
+   33. BENTO EXECUTIVE GRID (ABOVE-THE-FOLD SUMMARY)
+   ================================================================ */
+.bento-hero-section {
+  padding-top: calc(var(--nav-h) + var(--s5));
+  padding-bottom: var(--s5);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--s3);
+}
+
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: var(--s4);
+  box-shadow: var(--glow-box);
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+.bento-card:hover {
+  border-color: var(--border-bright);
+  transform: translateY(-2px);
+}
+
+.bento-intro {
+  grid-column: span 8;
+  justify-content: space-between;
+}
+.bento-profile {
+  grid-column: span 4;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+.bento-exp {
+  grid-column: span 4;
+}
+.bento-edu {
+  grid-column: span 5;
+}
+.bento-certs {
+  grid-column: span 3;
+}
+
+.bento-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-green);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  padding: 5px 12px;
+  border-radius: var(--radius-x);
+  width: fit-content;
+  margin-bottom: var(--s3);
+}
+.bento-eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-green);
+}
+
+.bento-headline {
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--text-bright);
+  margin-bottom: var(--s2);
+}
+
+.bento-sub {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  max-width: 620px;
+  line-height: 1.65;
+  margin-bottom: var(--s3);
+}
+
+.bento-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.bento-avatar {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-bright);
+  margin-bottom: var(--s2);
+  transition: transform 0.3s var(--ease), border-color 0.3s;
+}
+.bento-profile:hover .bento-avatar {
+  transform: scale(1.03);
+  border-color: var(--accent);
+}
+
+.bento-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bento-edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bento-edu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.bento-edu-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.bento-edu-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-bright);
+}
+.bento-edu-inst {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.bento-edu-year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ================================================================
+   34. SCANNABLE STACK TABS & SVG PROJECT VISUALS
+   ================================================================ */
+.stack-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: var(--s4);
+}
+
+.stack-tab-btn {
+  padding: 8px 18px;
+  border-radius: var(--radius-x);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  transition: all var(--dur) var(--ease);
+}
+.stack-tab-btn:hover,
+.stack-tab-btn.active {
+  background: var(--accent-light);
+  border-color: var(--border-glow);
+  color: var(--accent);
+}
+
+.stack-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s3);
+}
+
+.stack-item-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: var(--s3);
+  transition: all var(--dur) var(--ease);
+}
+.stack-item-card:hover {
+  border-color: var(--border-bright);
+  transform: translateY(-3px);
+}
+.stack-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.stack-item-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-bright);
+}
+.stack-item-cat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+.stack-item-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+/* Crisp SVG Project Preview Thumbnails */
+.proj-diagram {
+  width: 100%;
+  height: 185px;
+  background: linear-gradient(135deg, rgba(17, 17, 22, 0.95) 0%, rgba(9, 9, 12, 1) 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: hidden;
+  position: relative;
+}
+[data-theme="light"] .proj-diagram {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+.proj-diagram svg {
+  width: 100%;
+  height: 100%;
+  max-width: 310px;
+}
+
+/* Project Search Input */
+.project-search-wrap {
+  max-width: 440px;
+  margin: 0 auto var(--s3);
+  position: relative;
+}
+.project-search-input {
+  width: 100%;
+  padding: 11px 16px 11px 42px;
+  border-radius: var(--radius-x);
+  border: 1px solid var(--border-bright);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color var(--dur);
+}
+.project-search-input:focus {
+  border-color: var(--accent);
+}
+.project-search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+/* ================================================================
+   35. ATS RESUME / CV QUICK-PREVIEW MODAL & PRINT TO PDF
+   ================================================================ */
+.resume-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s3);
+}
+.resume-modal-overlay.open {
+  display: flex;
+}
+.resume-modal-box {
+  background: #ffffff;
+  color: #09090b;
+  max-width: 820px;
+  width: 100%;
+  max-height: 90vh;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+}
+.resume-toolbar {
+  background: #111114;
+  color: #ffffff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.resume-scroll-area {
+  padding: 32px 36px;
+  overflow-y: auto;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  line-height: 1.5;
+  color: #18181b;
+}
+.resume-sheet h2 {
+  color: #09090b;
+  font-size: 1.7rem;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.resume-contact-line {
+  font-size: 0.85rem;
+  color: #52525b;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #09090b;
+}
+.resume-sec-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0284c7;
+  margin: 16px 0 8px;
+  border-bottom: 1px solid #e4e4e7;
+  padding-bottom: 3px;
+}
+.resume-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+.resume-list {
+  list-style: disc;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: #27272a;
+  margin-bottom: 10px;
+}
+.resume-list li {
+  margin-bottom: 4px;
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .resume-modal-overlay,
+  .resume-modal-overlay * { visibility: visible !important; }
+  .resume-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .resume-modal-box {
+    max-height: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  .resume-toolbar { display: none !important; }
+  .resume-scroll-area { overflow: visible !important; padding: 12px !important; }
+}
+
+/* Bento Responsive Breakpoints */
+@media (max-width: 960px) {
+  .bento-intro, .bento-profile, .bento-exp, .bento-edu, .bento-certs {
+    grid-column: span 12;
+  }
+}
+@media (max-width: 640px) {
+  .resume-scroll-area { padding: 20px; }
+  .resume-row { flex-direction: column; gap: 2px; }
 }

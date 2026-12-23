@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Goutham Kumar SK — Web Developer &amp; Software Engineer</title>
+  <title>Goutham Kumar SK — Software &amp; AI Systems Engineer</title>
   <meta name="description" content="Goutham Kumar SK — Full-Stack Developer &amp; AI/ML Engineer (Ex-Intern @ NVSKZEN INSTITUTE) building AI Agents, FinTech Platforms, 3D WebGL Apps, and Scalable SQL Systems." />
-  <meta property="og:title" content="Goutham Kumar SK — Web Developer &amp; Software Engineer" />
-  <meta property="og:description" content="Web Developer · NVSKZEN INSTITUTE PRIVATE LIMITED · Web Apps · Backend · IoT" />
+  <meta property="og:title" content="Goutham Kumar SK — Software &amp; AI Systems Engineer" />
+  <meta property="og:description" content="Full-Stack Developer · AI Agents · FinTech · SQL Systems · 3D WebGL" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,14 +14,9 @@
 </head>
 <body>
 
-  <!-- AMBIENT BACKGROUND GLOWS & CYBER AURORAS -->
+  <!-- SUBTLE AMBIENT LIGHT -->
   <div class="bg-ambient-glow glow-1" aria-hidden="true"></div>
   <div class="bg-ambient-glow glow-2" aria-hidden="true"></div>
-  <div class="bg-ambient-glow glow-3" aria-hidden="true"></div>
-
-  <!-- CUSTOM CURSOR -->
-  <div id="cursor-dot"  aria-hidden="true"></div>
-  <div id="cursor-ring" aria-hidden="true"></div>
 
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
@@ -36,11 +31,20 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="certificates.html">Certificates</a></li>
-        <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
       </ul>
-      <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-right-controls">
+        <button class="icon-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle Light/Dark theme" title="Toggle Light/Dark Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="icon-toggle-btn" id="sound-toggle" type="button" aria-label="Toggle UI Sound Effects" title="UI Sound: Off (Click to enable)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
   <nav class="nav-mobile" id="mobile-menu" aria-label="Mobile navigation">
@@ -49,78 +53,132 @@
     <a href="projects.html">Projects</a>
     <a href="skills.html">Skills</a>
     <a href="certificates.html">Certificates</a>
+    <a href="services.html">Services</a>
     <a href="contact.html">Contact</a>
   </nav>
 
   <main>
 
-    <!-- ════════════════ HERO SECTION ════════════════ -->
-    <section class="hero" id="hero" aria-labelledby="hero-heading">
+    <!-- ════════════════ BENTO EXECUTIVE HERO SECTION ════════════════ -->
+    <section class="bento-hero-section" id="hero" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="hero-layout">
+        <div class="bento-grid">
 
-          <!-- Left Column -->
-          <div class="hero-content">
-            <div class="hero-badge">
-              <span class="badge-dot" aria-hidden="true"></span>
-              💼 Ex-Web Dev Intern @ NVSKZEN INSTITUTE
+          <!-- Tile 1: Primary Executive Intro (8 cols) -->
+          <div class="bento-card bento-intro spotlight-card fade-up">
+            <div>
+              <div class="bento-eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                Available for Full-Time Roles &amp; Internships · Immediate Joiner
+              </div>
+              <h1 id="hero-heading" class="bento-headline">
+                Goutham Kumar <span class="gradient-text">SK</span>
+              </h1>
+              <p class="hero-role" style="margin-bottom:var(--s2);">
+                Specializing in <span class="typed-text"></span>
+              </p>
+              <p class="bento-sub">
+                Full-Stack Software Engineer &amp; AI Builder (Ex-Web Dev Intern at <strong>NVSKZEN INSTITUTE PRIVATE LIMITED</strong>).
+                I engineer local-first LLM automation agents, quantitative FinTech systems, scalable SQL backends, and real-time 3D WebGL applications.
+              </p>
             </div>
-
-            <p class="hero-greeting">&lt;developer_profile&gt;</p>
-            <h1 id="hero-heading" class="hero-name">
-              Goutham<br />Kumar <span class="gradient-text">SK</span>
-            </h1>
-
-            <p class="hero-role">
-              Specializing in <span class="typed-text"></span>
-            </p>
-
-            <p class="hero-desc">
-              Web Developer with internship experience at <strong>NVSKZEN INSTITUTE PRIVATE LIMITED</strong>.
-              I architect robust web applications, data-driven backend systems, and IoT hardware integrations.
-            </p>
-
-            <div class="hero-actions">
+            <div class="bento-actions">
               <a href="projects.html" class="btn btn-primary" id="hero-view-work">
-                Explore Projects
+                Explore 15+ Projects
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
+              <button type="button" class="btn btn-outline" id="open-resume-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                ATS Resume / PDF
+              </button>
               <a href="contact.html" class="btn btn-outline" id="hero-contact">Get In Touch</a>
             </div>
+          </div>
 
-            <div class="hero-meta">
-              <span class="hero-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                India
-              </span>
-              <span class="hero-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                AI Agents · Full-Stack · FastAPI · SQL · WebGL
-              </span>
-              <span class="hero-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Available for Hire
-              </span>
+          <!-- Tile 2: Profile & Key Metrics (4 cols) -->
+          <div class="bento-card bento-profile spotlight-card fade-up">
+            <img src="profile.jpg" alt="Goutham Kumar SK — Software Engineer" class="bento-avatar" loading="eager" />
+            <h3 style="margin-bottom:4px;font-size:1.15rem;">Software &amp; AI Engineer</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:var(--s3);">Tamil Nadu, India · Remote / Hybrid / On-Site</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;padding-top:14px;border-top:1px solid var(--border-subtle);">
+              <div>
+                <div style="font-family:var(--font-head);font-size:1.35rem;font-weight:800;color:var(--text-bright);" data-target="15" data-suffix="+">15+</div>
+                <div style="font-size:0.72rem;color:var(--text-dim);">Projects</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-head);font-size:1.35rem;font-weight:800;color:var(--text-bright);" data-target="20" data-suffix="">20</div>
+                <div style="font-size:0.72rem;color:var(--text-dim);">Certs</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-head);font-size:1.35rem;font-weight:800;color:var(--text-bright);" data-target="14" data-suffix="+">14+</div>
+                <div style="font-size:0.72rem;color:var(--text-dim);">Stacks</div>
+              </div>
             </div>
           </div>
 
-          <!-- Right Column (Avatar + Orbiting Cyber Rings + Badges) -->
-          <div class="hero-photo-side">
-            <div class="hero-photo-wrap">
-              <img
-                src="profile.jpg"
-                alt="Goutham Kumar SK — Web Developer"
-                class="hero-photo"
-                loading="eager"
-              />
-              <div class="photo-ring photo-ring-1" aria-hidden="true"></div>
-              <div class="photo-ring photo-ring-2" aria-hidden="true"></div>
-              <div class="photo-ring photo-ring-3" aria-hidden="true"></div>
+          <!-- Tile 3: Industry Experience (4 cols) -->
+          <div class="bento-card bento-exp spotlight-card fade-up">
+            <div class="bento-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Industry Experience
+            </div>
+            <h3 style="font-size:1.08rem;margin-bottom:4px;">Web Developer (Intern)</h3>
+            <p style="font-size:0.84rem;color:var(--accent);font-weight:600;margin-bottom:10px;">NVSKZEN INSTITUTE PRIVATE LIMITED</p>
+            <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:auto;">
+              Engineered modular responsive interfaces, streamlined DOM asset performance, and shipped production web modules with zero mobile regressions.
+            </p>
+            <div style="margin-top:14px;">
+              <a href="about.html" style="font-size:0.82rem;font-weight:600;color:var(--accent);">Read STAR Breakdown →</a>
+            </div>
+          </div>
 
-              <!-- Floating Tech Badges -->
-              <div class="floating-badge fb-1">💼 NVSKZEN Intern</div>
-              <div class="floating-badge fb-2">📈 FinTech &amp; FastAPI</div>
-              <div class="floating-badge fb-3">🤖 AI Agents &amp; 3D WebGL</div>
+          <!-- Tile 4: Education Credentials (5 cols) -->
+          <div class="bento-card bento-edu spotlight-card fade-up">
+            <div class="bento-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              Verified Education
+            </div>
+            <div class="bento-edu-list">
+              <div class="bento-edu-row">
+                <div>
+                  <div class="bento-edu-title">B.E. Computer Science &amp; Engineering</div>
+                  <div class="bento-edu-inst">Sri Krishna College of Engineering &amp; Technology (SKCET)</div>
+                </div>
+                <span class="bento-edu-year">Present</span>
+              </div>
+              <div class="bento-edu-row">
+                <div>
+                  <div class="bento-edu-title">Diploma in Information Technology</div>
+                  <div class="bento-edu-inst">Sri Durgadevi Polytechnic College (SDPC)</div>
+                </div>
+                <span class="bento-edu-year">2023 – 2026</span>
+              </div>
+              <div class="bento-edu-row">
+                <div>
+                  <div class="bento-edu-title">Class 10th (CBSE Board)</div>
+                  <div class="bento-edu-inst">Naalanda Public School</div>
+                </div>
+                <span class="bento-edu-year">SSLC</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tile 5: Certifications & Profiles (3 cols) -->
+          <div class="bento-card bento-certs spotlight-card fade-up">
+            <div class="bento-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              Credentials
+            </div>
+            <h3 style="font-size:1.08rem;margin-bottom:6px;">20 Verified Certificates</h3>
+            <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.55;margin-bottom:auto;">
+              AWS Cloud Practitioner, DevOps on AWS, Deloitte Cyber, TATA, IBM SkillsBuild, Infosys GenAI, GUVI x HCL &amp; Microsoft.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+              <a href="certificates.html" style="font-size:0.82rem;font-weight:600;color:var(--accent);">View 20 Certificates →</a>
+              <div style="display:flex;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+                <a href="https://github.com/Gouthamdc2007" target="_blank" rel="noopener noreferrer" style="font-weight:600;">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/goutham-kumar-s-k-790884340/" target="_blank" rel="noopener noreferrer" style="font-weight:600;">LinkedIn ↗</a>
+              </div>
             </div>
           </div>
 
@@ -128,502 +186,46 @@
       </div>
     </section>
 
-    <!-- ════════════════ RECRUITER QUICK-SCAN BRIEFING HUD ════════════════ -->
-    <section class="container" aria-label="Technical Recruiter Quick-Scan">
-      <div class="recruiter-hud-banner fade-up">
-        <div class="recruiter-hud-top">
-          <div class="recruiter-hud-title">
-            <span>Recruiter Quick-Scan · 15-Second Candidate Profile</span>
-          </div>
-          <span class="recruiter-hud-badge">Verified Engineering Credentials</span>
-        </div>
-
-        <div class="recruiter-hud-grid">
-          <div class="recruiter-hud-card">
-            <span class="recruiter-hud-label">🎯 Target Roles</span>
-            <div class="recruiter-hud-val">Web Developer · Backend Engineer · Full-Stack Developer</div>
-          </div>
-          <div class="recruiter-hud-card">
-            <span class="recruiter-hud-label">🟢 Availability &amp; Status</span>
-            <div class="recruiter-hud-val">Immediate Joiner · Full-Time / Internship · Remote / Hybrid / On-Site</div>
-          </div>
-          <div class="recruiter-hud-card">
-            <span class="recruiter-hud-label">🎓 Verified Education</span>
-            <div class="recruiter-hud-val">B.E. CSE @ SKCET (Present)<br><span style="color:var(--text-muted);font-weight:500;font-size:0.78rem;">Diploma in IT (2023–2026) · SDPC<br>10th CBSE · Naalanda Public School</span></div>
-          </div>
-          <div class="recruiter-hud-card">
-            <span class="recruiter-hud-label">💼 Industry Experience</span>
-            <div class="recruiter-hud-val">Web Dev Intern @ NVSKZEN INSTITUTE PVT LTD</div>
-          </div>
-        </div>
-
-        <div class="recruiter-hud-actions">
-          <a href="mailto:gowtham57845@gmail.com" class="hud-btn hud-btn-primary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Direct Recruiter Email
-          </a>
-          <a href="https://www.linkedin.com/in/goutham-kumar-s-k-790884340/" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-outline">
-            LinkedIn Profile ↗
-          </a>
-          <a href="https://github.com/Gouthamdc2007" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-outline">
-            GitHub Codebase ↗
-          </a>
-          <a href="#featured" class="hud-btn hud-btn-outline" style="color:var(--accent);">
-            View Engineering Case Studies ↓
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ STATS BANNER ════════════════ -->
-    <section class="container" aria-label="Key statistics">
-      <div class="stats-banner fade-up">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-number" data-target="1" data-suffix=" (Intern)">0</div>
-            <div class="stat-label">Industry Internship</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="15" data-suffix="+">0+</div>
-            <div class="stat-label">Core Projects Built</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="14" data-suffix="+">0+</div>
-            <div class="stat-label">Tech Stacks &amp; Frameworks</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="24" data-suffix="h">0h</div>
-            <div class="stat-label">Fast Response Time</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ SKILLS / CAPABILITIES SECTION ════════════════ -->
-    <section class="section" id="services" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">Interactive Mailbox Theme</div>
-          <h2 id="services-heading" class="section-title">Core Skills &amp; Capabilities</h2>
-          <p class="section-desc">My 5 core technical skill categories are stored inside the mailbox below. Click the mailbox to unlock and release them.</p>
-        </div>
-
-        <!-- ════════════ INTERACTIVE MAILBOX VAULT ════════════ -->
-        <div class="skills-mailbox-vault fade-up" id="skills-mailbox-vault">
-          <div class="mailbox-interactive-hub" id="mailbox-toggle-btn" role="button" tabindex="0" aria-expanded="false" aria-controls="skills-mailbox-grid" aria-label="Toggle Skills Mailbox">
-            <div class="mailbox-icon-wrap" aria-hidden="true">
-              <span id="mailbox-icon">📫</span>
-              <span class="mailbox-count-pill" id="mailbox-badge">5 Skills</span>
-            </div>
-            <div class="mailbox-title-wrap">
-              <div class="mailbox-status-tag" id="mailbox-status-tag">Mailbox Sealed · 5 Envelopes Inside</div>
-              <h3 style="margin-top:8px;">Developer Skills Mailbox</h3>
-              <p>Contains: Programming, Web Development, Backend Engineering, Databases, and IoT Systems.</p>
-            </div>
-            <button class="mailbox-action-btn" id="mailbox-btn-text" type="button">
-              <span id="mailbox-btn-label">🔓 Open Mailbox (5 Skills)</span>
-              <span aria-hidden="true">➔</span>
-            </button>
-          </div>
-
-          <!-- ════════════ THE 5 RELEASED SKILL CARDS ════════════ -->
-          <div class="skills-mailbox-content services-grid" id="skills-mailbox-grid" aria-hidden="true">
-
-            <!-- 1. Programming Envelope -->
-            <div class="skill-envelope-card">
-              <div class="envelope-header">
-                <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">💻</div>
-                <span class="envelope-badge">Envelope #01</span>
-              </div>
-              <h3>Programming</h3>
-              <p>Writing clean, efficient, object-oriented code with deep understanding of data structures, memory management, and algorithm optimization.</p>
-              <div class="service-tags" style="margin-top:auto;">
-                <span class="service-tag-item">Java</span>
-                <span class="service-tag-item">Python</span>
-                <span class="service-tag-item">C</span>
-                <span class="service-tag-item">C++</span>
-              </div>
-            </div>
-
-            <!-- 2. Web Development Envelope -->
-            <div class="skill-envelope-card">
-              <div class="envelope-header">
-                <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">🌐</div>
-                <span class="envelope-badge">Envelope #02</span>
-              </div>
-              <h3>Web Development</h3>
-              <p>Crafting high-performance, accessible, and responsive user interfaces with modular component architectures and modern CSS systems.</p>
-              <div class="service-tags" style="margin-top:auto;">
-                <span class="service-tag-item">React</span>
-                <span class="service-tag-item">CSS3</span>
-                <span class="service-tag-item">Responsive UI</span>
-                <span class="service-tag-item">Modern Layouts</span>
-              </div>
-            </div>
-
-            <!-- 3. Backend Engineering Envelope -->
-            <div class="skill-envelope-card">
-              <div class="envelope-header">
-                <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">⚙️</div>
-                <span class="envelope-badge">Envelope #03</span>
-              </div>
-              <h3>Backend Engineering</h3>
-              <p>Designing structured server-side logic in Python and Java. Creating high-performance routines and clean business logic.</p>
-              <div class="service-tags" style="margin-top:auto;">
-                <span class="service-tag-item">Python</span>
-                <span class="service-tag-item">Java</span>
-                <span class="service-tag-item">REST API</span>
-                <span class="service-tag-item">OOP Design</span>
-              </div>
-            </div>
-
-            <!-- 4. Database Architecture Envelope -->
-            <div class="skill-envelope-card">
-              <div class="envelope-header">
-                <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">🗄️</div>
-                <span class="envelope-badge">Envelope #04</span>
-              </div>
-              <h3>Database Architecture</h3>
-              <p>Architecting relational database schemas, writing optimized queries, and ensuring data consistency across transactions.</p>
-              <div class="service-tags" style="margin-top:auto;">
-                <span class="service-tag-item">SQL</span>
-                <span class="service-tag-item">Database Design</span>
-                <span class="service-tag-item">Schema Modeling</span>
-                <span class="service-tag-item">CRUD</span>
-              </div>
-            </div>
-
-            <!-- 5. IoT & Embedded Systems Envelope -->
-            <div class="skill-envelope-card">
-              <div class="envelope-header">
-                <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">🤖</div>
-                <span class="envelope-badge">Envelope #05</span>
-              </div>
-              <h3>IoT &amp; Embedded Systems</h3>
-              <p>Connecting software with physical hardware via Bluetooth protocols, C/C++ firmware integration, and AI natural language control.</p>
-              <div class="service-tags" style="margin-top:auto;">
-                <span class="service-tag-item">C / C++</span>
-                <span class="service-tag-item">Bluetooth</span>
-                <span class="service-tag-item">AI / NLP</span>
-                <span class="service-tag-item">Microcontrollers</span>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ SKILLS POPUP MODALS ════════════════ -->
-    <!-- 1. Programming Modal -->
-    <div class="skills-modal-overlay" id="skill-modal-programming" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title-prog">
-      <div class="skills-modal">
-        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
-        <div class="modal-header">
-          <div class="modal-icon">💻</div>
-          <div class="modal-title-wrap">
-            <span class="modal-subtitle">Postcard // 01</span>
-            <h3 id="modal-title-prog">Programming Toolkit</h3>
-          </div>
-        </div>
-        <div class="modal-skills-list">
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">☕ Java</span>
-              <span class="modal-skill-tag">Backend · OOP</span>
-            </div>
-            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:88%;"></div></div>
-            <p class="modal-skill-desc">Robust object-oriented programming, data structures, algorithm implementations, and modular backend design.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🐍 Python</span>
-              <span class="modal-skill-tag">Web · AI · IoT</span>
-            </div>
-            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:92%;"></div></div>
-            <p class="modal-skill-desc">Web application controllers, database connectors, NLP chatbot logic, and Bluetooth serial data communication.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">⚙️ C</span>
-              <span class="modal-skill-tag">Systems · Embedded</span>
-            </div>
-            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:85%;"></div></div>
-            <p class="modal-skill-desc">Low-level hardware management, memory pointers, bitwise manipulation, and microcontroller driver logic.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🔧 C++</span>
-              <span class="modal-skill-tag">OOP · Firmware</span>
-            </div>
-            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:86%;"></div></div>
-            <p class="modal-skill-desc">Object-oriented system software, embedded Bluetooth firmware routines, and efficient hardware controllers.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. Web Development Modal -->
-    <div class="skills-modal-overlay" id="skill-modal-web" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title-web">
-      <div class="skills-modal">
-        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
-        <div class="modal-header">
-          <div class="modal-icon">🌐</div>
-          <div class="modal-title-wrap">
-            <span class="modal-subtitle">Postcard // 02</span>
-            <h3 id="modal-title-web">Web Engineering</h3>
-          </div>
-        </div>
-        <div class="modal-skills-list">
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">⚛️ React</span>
-              <span class="modal-skill-tag">Frontend UI</span>
-            </div>
-            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:84%;"></div></div>
-            <p class="modal-skill-desc">Component lifecycle, dynamic state management, interactive hooks, and modular UI structure.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🎨 CSS3</span>
-              <span class="modal-skill-tag">Design &amp; Layout</span>
-            </div>
-            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:92%;"></div></div>
-            <p class="modal-skill-desc">Custom design systems, CSS grid &amp; flexbox, fluid typography, dark mode theming, and responsive layouts.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">📱 Responsive UI &amp; Modern Layouts</span>
-              <span class="modal-skill-tag">Accessibility &amp; UX</span>
-            </div>
-            <p class="modal-skill-desc">Cross-device fluid responsiveness, mobile-first architectures, touch-friendly UI controls, and high-contrast accessibility.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Backend Engineering Modal -->
-    <div class="skills-modal-overlay" id="skill-modal-backend" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title-back">
-      <div class="skills-modal">
-        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
-        <div class="modal-header">
-          <div class="modal-icon">⚙️</div>
-          <div class="modal-title-wrap">
-            <span class="modal-subtitle">Postcard // 03</span>
-            <h3 id="modal-title-back">Backend Engineering</h3>
-          </div>
-        </div>
-        <div class="modal-skills-list">
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🐍 Python Backend</span>
-              <span class="modal-skill-tag">Server Logic &amp; Connectors</span>
-            </div>
-            <p class="modal-skill-desc">Building backend controllers, data pipelines, REST endpoints, and integration adapters for real-time services.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">☕ Java Enterprise Logic</span>
-              <span class="modal-skill-tag">OOP &amp; Scalability</span>
-            </div>
-            <p class="modal-skill-desc">Developing modular object-oriented services, robust error handling, and clean database abstraction layers.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🔌 REST APIs</span>
-              <span class="modal-skill-tag">JSON &amp; Endpoint Contracts</span>
-            </div>
-            <p class="modal-skill-desc">Designing consistent RESTful endpoint conventions, CRUD request/response structures, and status code management.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Database Architecture Modal -->
-    <div class="skills-modal-overlay" id="skill-modal-database" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title-db">
-      <div class="skills-modal">
-        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
-        <div class="modal-header">
-          <div class="modal-icon">🗄️</div>
-          <div class="modal-title-wrap">
-            <span class="modal-subtitle">Postcard // 04</span>
-            <h3 id="modal-title-db">Database Architecture</h3>
-          </div>
-        </div>
-        <div class="modal-skills-list">
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🗄️ SQL &amp; Relational DBMS</span>
-              <span class="modal-skill-tag">Relational Modeling</span>
-            </div>
-            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:90%;"></div></div>
-            <p class="modal-skill-desc">Relational schema architecture, joins, views, subqueries, primary/foreign key constraints, and transactional consistency.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">📐 Schema Modeling &amp; Normalization</span>
-              <span class="modal-skill-tag">Data Integrity</span>
-            </div>
-            <p class="modal-skill-desc">Designing 3NF normalized tables, entity-relationship diagrams (ERD), index tuning, and preventing data anomalies.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🔄 CRUD Operations &amp; Transactions</span>
-              <span class="modal-skill-tag">ACID Principles</span>
-            </div>
-            <p class="modal-skill-desc">Building secure transactional workflows for order management, book borrowing histories, inventory tracking, and fines.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. IoT & Embedded Systems Modal -->
-    <div class="skills-modal-overlay" id="skill-modal-iot" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title-iot">
-      <div class="skills-modal">
-        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
-        <div class="modal-header">
-          <div class="modal-icon">🤖</div>
-          <div class="modal-title-wrap">
-            <span class="modal-subtitle">Postcard // 05</span>
-            <h3 id="modal-title-iot">IoT &amp; Embedded Systems</h3>
-          </div>
-        </div>
-        <div class="modal-skills-list">
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">📡 Bluetooth Hardware Protocols</span>
-              <span class="modal-skill-tag">Serial Communication</span>
-            </div>
-            <p class="modal-skill-desc">Establishing wireless RFCOMM / Bluetooth serial bridges between mobile/web host devices and embedded hardware modules.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🧠 AI &amp; NLP Chatbot Engine</span>
-              <span class="modal-skill-tag">Natural Language Processing</span>
-            </div>
-            <p class="modal-skill-desc">Parsing conversational commands into discrete binary actuation control packets for real-time physical device automation.</p>
-          </div>
-          <div class="modal-skill-item">
-            <div class="modal-skill-head">
-              <span class="modal-skill-name">🕹️ Embedded C/C++ Microcontrollers</span>
-              <span class="modal-skill-tag">Firmware &amp; Drivers</span>
-            </div>
-            <p class="modal-skill-desc">Writing low-level firmware routines, interrupt handlers, and hardware driver logic with optimal power and latency constraints.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ════════════════ SKILLS-TO-PROOF MATRIX SECTION ════════════════ -->
-    <section class="section" id="proof-matrix" aria-labelledby="matrix-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">Keyword-to-Evidence Verification</div>
-          <h2 id="matrix-heading" class="section-title">Skills-to-Proof Matrix</h2>
-          <p class="section-desc">Direct verification mapping job description competencies to concrete project code and architectural proof.</p>
-        </div>
-
-        <div class="proof-matrix-wrap fade-up">
-          <table class="proof-matrix-table" role="table" aria-label="Skills to Evidence Matrix">
-            <thead>
-              <tr>
-                <th scope="col">Competency</th>
-                <th scope="col">Domain Depth &amp; Focus</th>
-                <th scope="col">Where Proven &amp; Built</th>
-                <th scope="col">Real-World Engineering Artifact</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="matrix-skill-name">🤖 AI, ML &amp; LLM Agents</span></td>
-                <td>LangGraph Pipelines, Ollama Local LLMs, XGBoost, ARIMA, MediaPipe 3D Vision, Gemini AI</td>
-                <td><em>XEN AI AGENT</em>, <em>BharatVest AI</em> &amp; <em>Celestial Companion</em></td>
-                <td>Human-in-the-loop OS control, causal stock forecasting, 60Hz 468-landmark face tracking</td>
-                <td><span class="matrix-badge-verified">✓ Production Proven</span></td>
-              </tr>
-              <tr>
-                <td><span class="matrix-skill-name">🐍 Python &amp; FastAPI</span></td>
-                <td>FastAPI REST Backends, SQLAlchemy, Pydantic, Pandas, scikit-learn, NLP Parsing</td>
-                <td><em>BharatVest AI</em>, <em>LedgerPilot AI</em> &amp; <em>XEN AI AGENT</em></td>
-                <td>Deterministic financial computation engines, Jarvis OS automation &amp; tax compliance APIs</td>
-                <td><span class="matrix-badge-verified">✓ Production Proven</span></td>
-              </tr>
-              <tr>
-                <td><span class="matrix-skill-name">⚛️ React, TypeScript &amp; Next.js</span></td>
-                <td>React 18/19, Next.js 16, TypeScript, Tailwind CSS v4, Recharts, Vite</td>
-                <td><em>SpendWise</em>, <em>BharatVest AI</em> &amp; <em>Zero-G Shooter</em></td>
-                <td>Responsive FinTech analytics dashboards, 60fps canvas games &amp; modular component UIs</td>
-                <td><span class="matrix-badge-verified">✓ Production Proven</span></td>
-              </tr>
-              <tr>
-                <td><span class="matrix-skill-name">🗄️ SQL, PostgreSQL &amp; Cloud DB</span></td>
-                <td>3NF Schemas, PostgreSQL, MySQL, SQLite WAL, Google Cloud Firestore, ACID</td>
-                <td><em>LedgerPilot AI</em>, <em>GenZ Library</em> &amp; <em>Saraswathi Kitchen</em></td>
-                <td>Double-entry general ledgers, universal SQL PDO connectors &amp; immutable audit logs</td>
-                <td><span class="matrix-badge-verified">✓ Production Proven</span></td>
-              </tr>
-              <tr>
-                <td><span class="matrix-skill-name">🟩 Node.js, Express &amp; PHP 8</span></td>
-                <td>Express REST APIs, JWT + bcrypt Auth, Zod Validation, PHP PDO, Rate Limiting</td>
-                <td><em>SpendWise</em>, <em>Global Speed+</em> &amp; <em>GenZ Library</em></td>
-                <td>Encrypted multi-account backend storage, network bandwidth benchmarking &amp; auth portals</td>
-                <td><span class="matrix-badge-verified">✓ Full-Stack Proven</span></td>
-              </tr>
-              <tr>
-                <td><span class="matrix-skill-name">🎮 3D WebGL, Java &amp; C/C++</span></td>
-                <td>Three.js WebGL, Java OOP, DSA, C/C++ Embedded Microcontroller Drivers</td>
-                <td><em>Operation Shadow Strike</em>, <em>SKCET CSE Labs</em> &amp; <em>IoT Chatbot</em></td>
-                <td>3D tactical FPS camera/physics engines &amp; Bluetooth RFCOMM hardware controllers</td>
-                <td><span class="matrix-badge-verified">✓ Multi-Domain Verified</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-    <!-- ════════════════ FEATURED PROJECTS SECTION ════════════════ -->
+    <!-- ════════════════ FLAGSHIP PROJECTS SHOWCASE ════════════════ -->
     <section class="section" id="featured" aria-labelledby="featured-heading">
       <div class="container">
         <div class="section-header">
-          <div class="section-tag">Flagship Portfolio Showcase</div>
-          <h2 id="featured-heading" class="section-title">Featured Engineering Projects</h2>
-          <p class="section-desc">Highlighted AI agents, quantitative FinTech systems, 3D WebGL experiences, and full-stack applications from my 15+ builds.</p>
+          <div class="section-tag">Selected Engineering Work</div>
+          <h2 id="featured-heading" class="section-title">Flagship Case Studies</h2>
+          <p class="section-desc">End-to-end systems built across AI Automation, Quantitative FinTech, Enterprise Tax Compliance, 3D Computer Vision, and Full-Stack Web Architecture.</p>
         </div>
 
         <div class="projects-grid">
 
-          <!-- Project 1: BharatVest AI -->
-          <article class="project-card fade-up" id="feat-proj-1">
-            <div class="project-thumb thumb-fintech" aria-hidden="true">
-              <span class="project-thumb-emoji">📈</span>
+          <!-- Flagship 1: BharatVest AI -->
+          <article class="project-card spotlight-card fade-up" id="feat-proj-1">
+            <div class="proj-diagram" aria-hidden="true">
+              <svg viewBox="0 0 300 140" fill="none">
+                <rect x="10" y="10" width="280" height="120" rx="10" stroke="currentColor" stroke-opacity="0.16" fill="rgba(56,189,248,0.03)"/>
+                <text x="24" y="30" fill="#a1a1aa" font-family="monospace" font-size="9">NSE/BSE · ML FORECAST (XGBOOST / ARIMA)</text>
+                <polyline points="24,102 68,88 106,94 148,66 190,74 232,44 272,34" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="190,74 232,44 272,34 272,52 232,64 190,74" fill="rgba(16,185,129,0.16)"/>
+                <rect x="24" y="42" width="76" height="20" rx="4" fill="rgba(16,185,129,0.15)" stroke="rgba(16,185,129,0.4)"/>
+                <text x="32" y="55" fill="#10b981" font-family="monospace" font-size="8.5" font-weight="700">BUY CANDIDATE</text>
+              </svg>
             </div>
             <div class="project-content">
-              <div class="project-num">Flagship 01 · AI &amp; Quantitative FinTech</div>
+              <div class="project-num">Flagship 01 · Quantitative FinTech &amp; ML</div>
               <div class="project-head">
                 <h3>BharatVest AI</h3>
-                <span class="badge badge-live">Full-Stack ML</span>
+                <span class="badge badge-live">FastAPI · ML</span>
               </div>
               <p>
-                Local-first, evidence-based Indian Stock Market (NSE/BSE) &amp; AMFI Mutual Fund intelligence platform featuring causal ML forecasting, walk-forward backtesting, and a retrieval-grounded financial AI assistant.
+                Local-first Indian Stock Market (NSE/BSE) &amp; AMFI Mutual Fund intelligence platform featuring causal ML forecasting, walk-forward backtesting, and a retrieval-grounded financial AI assistant.
               </p>
               <div class="case-study-box">
-                <div class="case-study-row">
-                  <span class="case-study-tag">Problem Solved</span>
-                  <span class="case-study-desc">Eliminates unverified stock tips with transparent fundamental, technical, and risk evidence scoring.</span>
-                </div>
                 <div class="case-study-row">
                   <span class="case-study-tag">Architecture</span>
                   <span class="case-study-desc">FastAPI + XGBoost / Random Forest / ARIMA ML pipeline paired with React + TypeScript + Recharts UI.</span>
                 </div>
                 <div class="case-study-row">
                   <span class="case-study-tag">Key Decision</span>
-                  <span class="case-study-desc">Implemented strict chronological horizon-embargo backtesting to guarantee zero future-data leakage.</span>
-                </div>
-                <div class="case-study-row">
-                  <span class="case-study-tag">Outcome</span>
-                  <span class="case-study-desc">Supports 14 SEBI mutual fund categories, SIP/lump-sum modeling, and calibrated 80% uncertainty intervals.</span>
+                  <span class="case-study-desc">Strict chronological horizon-embargo backtesting guaranteeing zero future-data leakage.</span>
                 </div>
               </div>
               <div class="project-tags">
@@ -640,36 +242,40 @@
             </div>
           </article>
 
-          <!-- Project 2: XEN AI AGENT -->
-          <article class="project-card fade-up" id="feat-proj-2">
-            <div class="project-thumb thumb-ai" aria-hidden="true">
-              <span class="project-thumb-emoji">🤖</span>
+          <!-- Flagship 2: XEN AI AGENT -->
+          <article class="project-card spotlight-card fade-up" id="feat-proj-2">
+            <div class="proj-diagram" aria-hidden="true">
+              <svg viewBox="0 0 300 140" fill="none">
+                <rect x="10" y="10" width="280" height="120" rx="10" stroke="currentColor" stroke-opacity="0.16" fill="rgba(129,140,248,0.03)"/>
+                <text x="24" y="30" fill="#a1a1aa" font-family="monospace" font-size="9">XEN AI AGENT · LANGGRAPH PIPELINE</text>
+                <rect x="24" y="52" width="66" height="36" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8"/>
+                <text x="36" y="73" fill="#38bdf8" font-family="monospace" font-size="8.5" font-weight="700">Voice/LLM</text>
+                <line x1="90" y1="70" x2="116" y2="70" stroke="#71717a" stroke-width="1.5"/>
+                <rect x="116" y="52" width="68" height="36" rx="6" fill="rgba(245,158,11,0.12)" stroke="#f59e0b"/>
+                <text x="126" y="73" fill="#f59e0b" font-family="monospace" font-size="8.5" font-weight="700">Approve OS</text>
+                <line x1="184" y1="70" x2="210" y2="70" stroke="#71717a" stroke-width="1.5"/>
+                <rect x="210" y="52" width="66" height="36" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10b981"/>
+                <text x="223" y="73" fill="#10b981" font-family="monospace" font-size="8.5" font-weight="700">Execute</text>
+                <text x="24" y="114" fill="#71717a" font-family="monospace" font-size="8">SQLite WAL Audit · QR Mobile Remote · Jarvis HUD</text>
+              </svg>
             </div>
             <div class="project-content">
               <div class="project-num">Flagship 02 · Personal System Control OS</div>
               <div class="project-head">
                 <h3>XEN AI AGENT</h3>
-                <span class="badge badge-iot">LangGraph · Jarvis HUD</span>
+                <span class="badge badge-iot">LangGraph · PWA</span>
               </div>
               <p>
-                Local-first human-in-the-loop AI OS &amp; installable PWA (built on the OmniPilot core) featuring a Jarvis HUD, voice control, multi-provider/Ollama LLM planning, mobile QR pairing, and productivity tracking.
+                Local-first human-in-the-loop AI OS &amp; installable PWA (evolved from OmniPilot AI) featuring a Jarvis HUD, voice control, Ollama / multi-provider LLM planning, mobile QR pairing, and productivity tracking.
               </p>
               <div class="case-study-box">
-                <div class="case-study-row">
-                  <span class="case-study-tag">Problem Solved</span>
-                  <span class="case-study-desc">Unifies safe desktop automation, app usage analytics, and mobile remote control without exposing local data to external clouds.</span>
-                </div>
                 <div class="case-study-row">
                   <span class="case-study-tag">Architecture</span>
                   <span class="case-study-desc">FastAPI + LangGraph pipeline + Ollama / AI provider catalog + 13-table SQLite WAL + React 19 PWA.</span>
                 </div>
                 <div class="case-study-row">
-                  <span class="case-study-tag">Key Decision</span>
-                  <span class="case-study-desc">Enforced mandatory human approval queues, explicit tool allowlists, path-traversal guards &amp; PBKDF2/JWT auth.</span>
-                </div>
-                <div class="case-study-row">
-                  <span class="case-study-tag">Outcome</span>
-                  <span class="case-study-desc">Real-time WebSocket updates, Jarvis voice synthesis, QR device pairing &amp; immutable execution audit logs.</span>
+                  <span class="case-study-tag">Security</span>
+                  <span class="case-study-desc">Mandatory human approval queue, explicit tool allowlists, path-traversal guards &amp; PBKDF2/JWT auth.</span>
                 </div>
               </div>
               <div class="project-tags">
@@ -686,36 +292,39 @@
             </div>
           </article>
 
-          <!-- Project 3: LedgerPilot AI -->
-          <article class="project-card fade-up" id="feat-proj-3">
-            <div class="project-thumb thumb-fintech" aria-hidden="true">
-              <span class="project-thumb-emoji">🧾</span>
+          <!-- Flagship 3: LedgerPilot AI -->
+          <article class="project-card spotlight-card fade-up" id="feat-proj-3">
+            <div class="proj-diagram" aria-hidden="true">
+              <svg viewBox="0 0 300 140" fill="none">
+                <rect x="10" y="10" width="280" height="120" rx="10" stroke="currentColor" stroke-opacity="0.16" fill="rgba(56,189,248,0.03)"/>
+                <text x="24" y="30" fill="#a1a1aa" font-family="monospace" font-size="9">CA DOUBLE-ENTRY LEDGER · GST / IT ACT 2025</text>
+                <rect x="24" y="44" width="252" height="22" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+                <text x="32" y="58" fill="#38bdf8" font-family="monospace" font-size="8.5">DR / CR BALANCED · NUMERIC(18,2)</text>
+                <rect x="24" y="74" width="120" height="42" rx="4" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)"/>
+                <text x="32" y="92" fill="#10b981" font-family="monospace" font-size="8">FOUR-EYES RBAC</text>
+                <text x="32" y="106" fill="#a1a1aa" font-family="monospace" font-size="8">Immutable Trail</text>
+                <rect x="156" y="74" width="120" height="42" rx="4" fill="rgba(129,140,248,0.08)" stroke="rgba(129,140,248,0.3)"/>
+                <text x="164" y="92" fill="#818cf8" font-family="monospace" font-size="8">CGST/SGST/ITC</text>
+                <text x="164" y="106" fill="#a1a1aa" font-family="monospace" font-size="8">Offline OCR</text>
+              </svg>
             </div>
             <div class="project-content">
               <div class="project-num">Flagship 03 · Enterprise FinTech</div>
               <div class="project-head">
                 <h3>LedgerPilot AI</h3>
-                <span class="badge badge-live">CA Automation</span>
+                <span class="badge badge-live">Next.js 16 · Postgres</span>
               </div>
               <p>
-                Enterprise-grade AI-assisted accounting &amp; statutory tax compliance platform built for Indian Chartered Accountant firms supporting GST (CGST/SGST/IGST) and Income-tax Act 2025 workflows.
+                Enterprise-grade AI-assisted accounting &amp; statutory tax compliance platform for Chartered Accountant firms supporting GST (CGST/SGST/IGST) and Income-tax Act 2025 workflows.
               </p>
               <div class="case-study-box">
-                <div class="case-study-row">
-                  <span class="case-study-tag">Problem Solved</span>
-                  <span class="case-study-desc">Automates manual voucher bookkeeping and ITC reconciliation while preserving statutory audit rigor.</span>
-                </div>
                 <div class="case-study-row">
                   <span class="case-study-tag">Architecture</span>
                   <span class="case-study-desc">Next.js 16 + TypeScript frontend, FastAPI backend, PostgreSQL database, containerized via Docker Compose.</span>
                 </div>
                 <div class="case-study-row">
-                  <span class="case-study-tag">Key Decision</span>
-                  <span class="case-study-desc">Used Python Decimal &amp; SQL NUMERIC(18,2) for zero floating-point drift with Four-Eyes RBAC posting rules.</span>
-                </div>
-                <div class="case-study-row">
-                  <span class="case-study-tag">Outcome</span>
-                  <span class="case-study-desc">Auto-generates balanced Trial Balance, General Ledger, P&amp;L, and Balance Sheet workpapers offline.</span>
+                  <span class="case-study-tag">Precision</span>
+                  <span class="case-study-desc">Python Decimal &amp; SQL NUMERIC(18,2) for zero floating-point drift with Four-Eyes partner approval RBAC.</span>
                 </div>
               </div>
               <div class="project-tags">
@@ -732,36 +341,37 @@
             </div>
           </article>
 
-          <!-- Project 4: SpendWise -->
-          <article class="project-card fade-up" id="feat-proj-4">
-            <div class="project-thumb thumb-eco" aria-hidden="true">
-              <span class="project-thumb-emoji">💰</span>
+          <!-- Flagship 4: SpendWise -->
+          <article class="project-card spotlight-card fade-up" id="feat-proj-4">
+            <div class="proj-diagram" aria-hidden="true">
+              <svg viewBox="0 0 300 140" fill="none">
+                <rect x="10" y="10" width="280" height="120" rx="10" stroke="currentColor" stroke-opacity="0.16" fill="rgba(16,185,129,0.03)"/>
+                <text x="24" y="30" fill="#a1a1aa" font-family="monospace" font-size="9">SPENDWISE · BUDGET &amp; EXPENSE ANALYTICS</text>
+                <rect x="30" y="84" width="26" height="32" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
+                <rect x="70" y="64" width="26" height="52" rx="3" fill="#818cf8" fill-opacity="0.8"/>
+                <rect x="110" y="50" width="26" height="66" rx="3" fill="#10b981" fill-opacity="0.85"/>
+                <rect x="150" y="72" width="26" height="44" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
+                <rect x="190" y="42" width="26" height="74" rx="3" fill="#818cf8" fill-opacity="0.8"/>
+                <rect x="230" y="68" width="26" height="48" rx="3" fill="#10b981" fill-opacity="0.85"/>
+              </svg>
             </div>
             <div class="project-content">
               <div class="project-num">Flagship 04 · Full-Stack SaaS</div>
               <div class="project-head">
                 <h3>SpendWise</h3>
-                <span class="badge badge-live">Completed</span>
+                <span class="badge badge-live">Node · Express · JWT</span>
               </div>
               <p>
-                Full-stack smart personal finance &amp; expense tracker with interactive Recharts visualizations, category budget limits, recurring transactions, and one-click PDF financial report generation.
+                Full-stack personal finance &amp; expense tracker with interactive Recharts visualizations, category budget limits, recurring transactions, and one-click PDF ledger exports via jsPDF.
               </p>
               <div class="case-study-box">
                 <div class="case-study-row">
-                  <span class="case-study-tag">Problem Solved</span>
-                  <span class="case-study-desc">Provides private per-account expense tracking with instant PDF reporting without external DB setup.</span>
-                </div>
-                <div class="case-study-row">
                   <span class="case-study-tag">Architecture</span>
-                  <span class="case-study-desc">React + TypeScript + Tailwind UI backed by Node.js / Express REST API, Zod schemas, and JWT auth.</span>
-                </div>
-                <div class="case-study-row">
-                  <span class="case-study-tag">Key Decision</span>
-                  <span class="case-study-desc">Designed isolated per-user encrypted directory storage with bcrypt hashing and Express rate limiting.</span>
+                  <span class="case-study-desc">React + TypeScript + Tailwind UI backed by Node.js / Express REST API, Zod schemas, and JWT + bcrypt auth.</span>
                 </div>
                 <div class="case-study-row">
                   <span class="case-study-tag">Outcome</span>
-                  <span class="case-study-desc">Fast financial insights, automated QA test suite, and formatted PDF ledger exports via jsPDF.</span>
+                  <span class="case-study-desc">Per-user isolated storage, rate-limited endpoints, automated QA suite, and formatted PDF reporting.</span>
                 </div>
               </div>
               <div class="project-tags">
@@ -772,45 +382,42 @@
                 <span class="tag">JWT Auth</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/Gouthamdc2007/spendwise-ai" class="proj-link" target="_blank" rel="noopener noreferrer">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                  GitHub Source ↗
-                </a>
+                <a href="https://github.com/Gouthamdc2007/spendwise-ai" class="proj-link" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
                 <a href="projects.html#proj-spendwise" class="proj-link" style="color:var(--accent);">Details →</a>
               </div>
             </div>
           </article>
 
-          <!-- Project 5: Celestial Companion -->
-          <article class="project-card fade-up" id="feat-proj-5">
-            <div class="project-thumb thumb-3d" aria-hidden="true">
-              <span class="project-thumb-emoji">✨</span>
+          <!-- Flagship 5: Celestial Companion -->
+          <article class="project-card spotlight-card fade-up" id="feat-proj-5">
+            <div class="proj-diagram" aria-hidden="true">
+              <svg viewBox="0 0 300 140" fill="none">
+                <rect x="10" y="10" width="280" height="120" rx="10" stroke="currentColor" stroke-opacity="0.16" fill="rgba(167,139,250,0.03)"/>
+                <text x="24" y="30" fill="#a1a1aa" font-family="monospace" font-size="9">MEDIAPIPE 468 LANDMARKS @ 60HZ · THREE.JS</text>
+                <ellipse cx="150" cy="78" rx="38" ry="42" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="136" cy="68" r="4" fill="#38bdf8"/>
+                <circle cx="164" cy="68" r="4" fill="#38bdf8"/>
+                <path d="M138 92 Q150 100 162 92" stroke="#10b981" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <circle cx="150" cy="78" r="52" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1"/>
+              </svg>
             </div>
             <div class="project-content">
               <div class="project-num">Flagship 05 · 3D AI Computer Vision</div>
               <div class="project-head">
                 <h3>Celestial Companion</h3>
-                <span class="badge badge-iot">3D · MediaPipe AI</span>
+                <span class="badge badge-iot">Three.js · MediaPipe</span>
               </div>
               <p>
-                Real-time 3D WebGL character web application powered by MediaPipe Face Landmarker AI, mirroring live user head rotation and facial expressions (smiling, blinking, mouth movement) at 60Hz.
+                Real-time 3D WebGL avatar application powered by MediaPipe Face Landmarker AI, mirroring live head pitch/yaw/roll and facial expressions at 60Hz completely inside the browser.
               </p>
               <div class="case-study-box">
-                <div class="case-study-row">
-                  <span class="case-study-tag">Problem Solved</span>
-                  <span class="case-study-desc">Delivers zero-latency browser 3D avatar motion capture without transmitting biometric camera data to servers.</span>
-                </div>
                 <div class="case-study-row">
                   <span class="case-study-tag">Architecture</span>
                   <span class="case-study-desc">React 19 + TypeScript + Three.js WebGL + MediaPipe Tasks Vision running on WebGPU/WASM.</span>
                 </div>
                 <div class="case-study-row">
-                  <span class="case-study-tag">Key Decision</span>
-                  <span class="case-study-desc">Engineered 70/30 Head-Neck dual-bone rigging with EMA anti-jitter filtering and procedural fallback.</span>
-                </div>
-                <div class="case-study-row">
-                  <span class="case-study-tag">Outcome</span>
-                  <span class="case-study-desc">Smooth 60fps 468-landmark facial tracking and custom GLB animation states (`Idle`, `Wave`, `Dance`).</span>
+                  <span class="case-study-tag">Kinematics</span>
+                  <span class="case-study-desc">70/30 Head-Neck dual-bone rigging with EMA anti-jitter filtering and 100% private in-browser inference.</span>
                 </div>
               </div>
               <div class="project-tags">
@@ -827,36 +434,37 @@
             </div>
           </article>
 
-          <!-- Project 6: GenZ Library -->
-          <article class="project-card fade-up" id="feat-proj-6">
-            <div class="project-thumb thumb-library" aria-hidden="true">
-              <span class="project-thumb-emoji">⚡</span>
+          <!-- Flagship 6: GenZ Library -->
+          <article class="project-card spotlight-card fade-up" id="feat-proj-6">
+            <div class="proj-diagram" aria-hidden="true">
+              <svg viewBox="0 0 300 140" fill="none">
+                <rect x="10" y="10" width="280" height="120" rx="10" stroke="currentColor" stroke-opacity="0.16" fill="rgba(56,189,248,0.03)"/>
+                <text x="24" y="30" fill="#a1a1aa" font-family="monospace" font-size="9">GENZ LIBRARY · UNIVERSAL SQL ENGINE</text>
+                <rect x="24" y="44" width="60" height="72" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8"/>
+                <rect x="94" y="44" width="60" height="72" rx="5" fill="rgba(129,140,248,0.12)" stroke="#818cf8"/>
+                <rect x="164" y="44" width="112" height="32" rx="5" fill="rgba(16,185,129,0.1)" stroke="#10b981"/>
+                <text x="174" y="64" fill="#10b981" font-family="monospace" font-size="8.5">MySQL + SQLite PDO</text>
+                <rect x="164" y="84" width="112" height="32" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)"/>
+                <text x="174" y="103" fill="#a1a1aa" font-family="monospace" font-size="8.5">50+ Books · Canvas</text>
+              </svg>
             </div>
             <div class="project-content">
               <div class="project-num">Flagship 06 · Full-Stack Web Portal</div>
               <div class="project-head">
                 <h3>GenZ Library</h3>
-                <span class="badge badge-live">Live System</span>
+                <span class="badge badge-live">PHP 8 · SQL</span>
               </div>
               <p>
-                Smart digital e-library management portal for college students and faculty. Features 50+ curated technical books, HTML5 Canvas cover generation, dual themes, and role-based auth workflows.
+                Digital e-library management portal for college students &amp; faculty featuring 50+ curated technical books, dynamic HTML5 Canvas cover generation, and role-based REST authentication.
               </p>
               <div class="case-study-box">
-                <div class="case-study-row">
-                  <span class="case-study-tag">Problem Solved</span>
-                  <span class="case-study-desc">Digitized campus library bottlenecks with real-time search, digital borrowing, and student dashboards.</span>
-                </div>
                 <div class="case-study-row">
                   <span class="case-study-tag">Architecture</span>
                   <span class="case-study-desc">Universal SQL Engine (MySQL / MariaDB + SQLite3 fallback) + PHP 8 REST auth endpoints + Vanilla JS.</span>
                 </div>
                 <div class="case-study-row">
-                  <span class="case-study-tag">Key Decision</span>
-                  <span class="case-study-desc">Built hybrid PDO connector with auto-port detection and SQLite fallback for zero-downtime operation.</span>
-                </div>
-                <div class="case-study-row">
-                  <span class="case-study-tag">Outcome</span>
-                  <span class="case-study-desc">Catalogued 50+ technical books with instant multi-tag filtering and encrypted user authentication.</span>
+                  <span class="case-study-tag">Reliability</span>
+                  <span class="case-study-desc">Hybrid PDO connector with auto-port detection and SQLite fallback ensuring zero-downtime operation.</span>
                 </div>
               </div>
               <div class="project-tags">
@@ -866,10 +474,7 @@
                 <span class="tag">Canvas API</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/Gouthamdc2007/genz_library" class="proj-link" target="_blank" rel="noopener noreferrer">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                  GitHub Source ↗
-                </a>
+                <a href="https://github.com/Gouthamdc2007/genz_library" class="proj-link" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
                 <a href="projects.html#proj-genz" class="proj-link" style="color:var(--accent);">Details →</a>
               </div>
             </div>
@@ -877,24 +482,157 @@
 
         </div>
 
-        <div class="projects-explore-cta fade-up">
-          <a href="projects.html" class="btn btn-primary" style="padding:14px 32px;font-size:0.98rem;">
-            Explore All 15+ Engineering Projects (3D Games, E-Commerce, Weather, SpeedTest &amp; IoT) →
+        <div class="projects-explore-cta fade-up" style="gap:12px;flex-wrap:wrap;">
+          <a href="projects.html" class="btn btn-primary" style="padding:13px 28px;">
+            Explore All 15+ Engineering Projects →
+          </a>
+          <a href="services.html" class="btn btn-outline" style="padding:13px 26px;">
+            Freelance Packages, Reviews &amp; FAQ
           </a>
         </div>
       </div>
     </section>
-    <!-- ════════════════ CODE TERMINAL SECTION ════════════════ -->
-    <section class="section-sm container" aria-label="Terminal status">
-      <div class="terminal-window fade-up">
+
+    <!-- ════════════════ SCANNABLE STACK & PROOF MATRIX ════════════════ -->
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Verified Technical Competencies</div>
+          <h2 id="stack-heading" class="section-title">Tech Stack &amp; Proof Matrix</h2>
+          <p class="section-desc">Direct filterable overview mapping core technologies to real production systems and verifiable engineering artifacts.</p>
+        </div>
+
+        <!-- Scannable Filterable Stack Grid -->
+        <div class="stack-tabs" role="tablist" aria-label="Filter core tech stack">
+          <button class="stack-tab-btn active" data-stack="all" type="button">All Core</button>
+          <button class="stack-tab-btn" data-stack="ai" type="button">AI &amp; ML</button>
+          <button class="stack-tab-btn" data-stack="backend" type="button">Backend &amp; SQL</button>
+          <button class="stack-tab-btn" data-stack="frontend" type="button">Frontend &amp; 3D</button>
+        </div>
+
+        <div class="stack-cards-grid fade-up" id="stack-cards-grid" style="margin-bottom:var(--s5);">
+          <div class="stack-item-card spotlight-card" data-stack-cat="ai">
+            <div class="stack-item-head">
+              <span class="stack-item-title">AI Agents &amp; LLMs</span>
+              <span class="stack-item-cat">AI / ML</span>
+            </div>
+            <p class="stack-item-desc">LangGraph state orchestration, Ollama local inference, Google Gemini API, and human-in-the-loop tool sandboxing.</p>
+            <div class="service-tags"><span class="service-tag-item">LangGraph</span><span class="service-tag-item">Ollama</span><span class="service-tag-item">Gemini AI</span></div>
+          </div>
+          <div class="stack-item-card spotlight-card" data-stack-cat="ai">
+            <div class="stack-item-head">
+              <span class="stack-item-title">ML &amp; Computer Vision</span>
+              <span class="stack-item-cat">Predictive ML</span>
+            </div>
+            <p class="stack-item-desc">XGBoost, Random Forest, ARIMA time-series modeling, walk-forward backtesting, and 60Hz MediaPipe landmark detection.</p>
+            <div class="service-tags"><span class="service-tag-item">XGBoost</span><span class="service-tag-item">scikit-learn</span><span class="service-tag-item">MediaPipe</span></div>
+          </div>
+          <div class="stack-item-card spotlight-card" data-stack-cat="backend">
+            <div class="stack-item-head">
+              <span class="stack-item-title">Python, FastAPI &amp; Node</span>
+              <span class="stack-item-cat">Backend APIs</span>
+            </div>
+            <p class="stack-item-desc">Async FastAPI REST services, Express.js, PHP 8.x, Zod/Pydantic validation, JWT + bcrypt/PBKDF2 auth.</p>
+            <div class="service-tags"><span class="service-tag-item">FastAPI</span><span class="service-tag-item">Node.js</span><span class="service-tag-item">PHP 8</span></div>
+          </div>
+          <div class="stack-item-card spotlight-card" data-stack-cat="backend">
+            <div class="stack-item-head">
+              <span class="stack-item-title">SQL &amp; Cloud Databases</span>
+              <span class="stack-item-cat">Data Persistence</span>
+            </div>
+            <p class="stack-item-desc">3NF schema design, PostgreSQL, MySQL/MariaDB, SQLite WAL audit logs, ACID compliance, and Firebase Firestore.</p>
+            <div class="service-tags"><span class="service-tag-item">PostgreSQL</span><span class="service-tag-item">MySQL</span><span class="service-tag-item">Firestore</span></div>
+          </div>
+          <div class="stack-item-card spotlight-card" data-stack-cat="frontend">
+            <div class="stack-item-head">
+              <span class="stack-item-title">React, Next.js &amp; TS</span>
+              <span class="stack-item-cat">Frontend Architecture</span>
+            </div>
+            <p class="stack-item-desc">React 18/19, Next.js 16, strict TypeScript, Tailwind CSS v4, Recharts data visualization, and installable PWAs.</p>
+            <div class="service-tags"><span class="service-tag-item">React 19</span><span class="service-tag-item">Next.js 16</span><span class="service-tag-item">TypeScript</span></div>
+          </div>
+          <div class="stack-item-card spotlight-card" data-stack-cat="frontend">
+            <div class="stack-item-head">
+              <span class="stack-item-title">3D WebGL, Java &amp; C++</span>
+              <span class="stack-item-cat">Systems &amp; Graphics</span>
+            </div>
+            <p class="stack-item-desc">Three.js WebGL kinematics, 60fps HTML5 Canvas physics, Java OOP/DSA, and C/C++ Bluetooth microcontroller firmware.</p>
+            <div class="service-tags"><span class="service-tag-item">Three.js</span><span class="service-tag-item">Java</span><span class="service-tag-item">C / C++</span></div>
+          </div>
+        </div>
+
+        <!-- Skills-to-Proof Matrix -->
+        <div class="proof-matrix-wrap fade-up">
+          <table class="proof-matrix-table" role="table" aria-label="Skills to Evidence Matrix">
+            <thead>
+              <tr>
+                <th scope="col">Competency</th>
+                <th scope="col">Domain Depth &amp; Focus</th>
+                <th scope="col">Where Proven &amp; Built</th>
+                <th scope="col">Real-World Engineering Artifact</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="matrix-skill-name">AI, ML &amp; LLM Agents</span></td>
+                <td>LangGraph Pipelines, Ollama Local LLMs, XGBoost, ARIMA, MediaPipe 3D Vision, Gemini AI</td>
+                <td><em>XEN AI AGENT</em>, <em>BharatVest AI</em> &amp; <em>Celestial Companion</em></td>
+                <td>Human-in-the-loop OS control, causal stock forecasting, 60Hz 468-landmark face tracking</td>
+                <td><span class="matrix-badge-verified">Production Proven</span></td>
+              </tr>
+              <tr>
+                <td><span class="matrix-skill-name">Python &amp; FastAPI</span></td>
+                <td>FastAPI REST Backends, SQLAlchemy, Pydantic, Pandas, scikit-learn, NLP Parsing</td>
+                <td><em>BharatVest AI</em>, <em>LedgerPilot AI</em> &amp; <em>XEN AI AGENT</em></td>
+                <td>Deterministic financial computation engines, Jarvis OS automation &amp; tax compliance APIs</td>
+                <td><span class="matrix-badge-verified">Production Proven</span></td>
+              </tr>
+              <tr>
+                <td><span class="matrix-skill-name">React, TypeScript &amp; Next.js</span></td>
+                <td>React 18/19, Next.js 16, TypeScript, Tailwind CSS v4, Recharts, Vite</td>
+                <td><em>SpendWise</em>, <em>BharatVest AI</em> &amp; <em>Zero-G Shooter</em></td>
+                <td>Responsive FinTech analytics dashboards, 60fps canvas games &amp; modular component UIs</td>
+                <td><span class="matrix-badge-verified">Production Proven</span></td>
+              </tr>
+              <tr>
+                <td><span class="matrix-skill-name">SQL, PostgreSQL &amp; Cloud DB</span></td>
+                <td>3NF Schemas, PostgreSQL, MySQL, SQLite WAL, Google Cloud Firestore, ACID</td>
+                <td><em>LedgerPilot AI</em>, <em>GenZ Library</em> &amp; <em>Saraswathi Kitchen</em></td>
+                <td>Double-entry general ledgers, universal SQL PDO connectors &amp; immutable audit logs</td>
+                <td><span class="matrix-badge-verified">Production Proven</span></td>
+              </tr>
+              <tr>
+                <td><span class="matrix-skill-name">Node.js, Express &amp; PHP 8</span></td>
+                <td>Express REST APIs, JWT + bcrypt Auth, Zod Validation, PHP PDO, Rate Limiting</td>
+                <td><em>SpendWise</em>, <em>Global Speed+</em> &amp; <em>GenZ Library</em></td>
+                <td>Encrypted multi-account backend storage, network bandwidth benchmarking &amp; auth portals</td>
+                <td><span class="matrix-badge-verified">Full-Stack Proven</span></td>
+              </tr>
+              <tr>
+                <td><span class="matrix-skill-name">3D WebGL, Java &amp; C/C++</span></td>
+                <td>Three.js WebGL, Java OOP, DSA, C/C++ Embedded Microcontroller Drivers</td>
+                <td><em>Operation Shadow Strike</em>, <em>SKCET CSE Labs</em> &amp; <em>IoT Chatbot</em></td>
+                <td>3D tactical FPS camera/physics engines &amp; Bluetooth RFCOMM hardware controllers</td>
+                <td><span class="matrix-badge-verified">Multi-Domain Verified</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ TERMINAL PROFILE & CTA ════════════════ -->
+    <section class="section-sm container" aria-label="Developer JSON and Contact">
+      <div class="terminal-window fade-up" style="margin-bottom:var(--s5);">
         <div class="terminal-header">
           <div class="terminal-dots">
             <span class="tdot tdot-red"></span>
             <span class="tdot tdot-yellow"></span>
             <span class="tdot tdot-green"></span>
           </div>
-          <span class="terminal-title">bash — goutham@devbox ~ profile</span>
-          <span class="terminal-status-indicator">● Online</span>
+          <span class="terminal-title">bash — goutham@devbox ~ profile.json</span>
+          <span class="terminal-status-indicator">● Active</span>
         </div>
         <div class="terminal-body">
           <div><span class="t-prompt">goutham@dev:~$</span> <span class="t-cmd">cat developer_profile.json</span></div>
@@ -903,578 +641,96 @@
           <div class="t-output">&nbsp;&nbsp;<span class="t-key">"education_present"</span>: <span class="t-val">"B.E. CSE @ Sri Krishna College of Engineering &amp; Technology"</span>,</div>
           <div class="t-output">&nbsp;&nbsp;<span class="t-key">"diploma"</span>: <span class="t-val">"Diploma in Information Technology (2023-2026) @ Sri Durgadevi Polytechnic College"</span>,</div>
           <div class="t-output">&nbsp;&nbsp;<span class="t-key">"school_10th"</span>: <span class="t-val">"Class 10th (CBSE) @ Naalanda Public School"</span>,</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"certifications"</span>: <span class="t-val">"20 Verified Certificates (AWS, Deloitte, TATA, IBM, Infosys, GUVI x HCL, Microsoft)"</span>,</div>
           <div class="t-output">&nbsp;&nbsp;<span class="t-key">"experience"</span>: <span class="t-val">"Web Developer (Intern) @ NVSKZEN INSTITUTE PVT LTD"</span>,</div>
+          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"certifications"</span>: <span class="t-val">"20 Verified Certificates (AWS, Deloitte, TATA, IBM, Infosys, GUVI x HCL, Microsoft)"</span>,</div>
           <div class="t-output">&nbsp;&nbsp;<span class="t-key">"stack"</span>: [<span class="t-val">"Python"</span>, <span class="t-val">"FastAPI"</span>, <span class="t-val">"React/Next.js"</span>, <span class="t-val">"TypeScript"</span>, <span class="t-val">"LangGraph"</span>, <span class="t-val">"SQL/PostgreSQL"</span>, <span class="t-val">"Node.js"</span>, <span class="t-val">"Three.js"</span>, <span class="t-val">"Java"</span>, <span class="t-val">"PHP"</span>],</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-val">"India"</span>,</div>
-          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-val">"Open for full-time / freelance roles"</span></div>
+          <div class="t-output">&nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-val">"Immediate joiner — Open for Full-Time, Internship &amp; Freelance roles"</span></div>
           <div class="t-output">}</div>
-          <div style="margin-top:8px;"><span class="t-prompt">goutham@dev:~$</span> <span class="t-cmd">echo "Ready to build next project..."</span></div>
         </div>
       </div>
-    </section>
 
-    <!-- ════════════════ WORKFLOW / HOW I WORK ════════════════ -->
-    <section class="section" id="workflow" aria-labelledby="workflow-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">Engineering Workflow</div>
-          <h2 id="workflow-heading" class="section-title">How I Build Solutions</h2>
-          <p class="section-desc">A methodical engineering process ensuring high code reliability, scalability, and fast execution.</p>
-        </div>
-
-        <div class="workflow-grid">
-
-          <div class="workflow-step fade-up">
-            <div class="step-num">01</div>
-            <h3>Architecture &amp; Schema</h3>
-            <p>Designing relational SQL entities, data relationships, and clean system boundaries before writing code.</p>
-          </div>
-
-          <div class="workflow-step fade-up">
-            <div class="step-num">02</div>
-            <h3>Backend &amp; Logic</h3>
-            <p>Implementing modular business logic in Java/Python or embedded C/C++ with proper error handling.</p>
-          </div>
-
-          <div class="workflow-step fade-up">
-            <div class="step-num">03</div>
-            <h3>UI &amp; Integration</h3>
-            <p>Crafting intuitive, responsive interfaces with React &amp; CSS and connecting all backend endpoints seamlessly.</p>
-          </div>
-
-          <div class="workflow-step fade-up">
-            <div class="step-num">04</div>
-            <h3>Testing &amp; Deployment</h3>
-            <p>Validating queries, testing edge cases, and publishing to cloud platforms like Vercel and GitHub.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ ACHIEVEMENTS & CERTIFICATIONS SECTION ════════════════ -->
-    <section class="section" id="achievements" aria-labelledby="achievements-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">Credentials &amp; Milestones</div>
-          <h2 id="achievements-heading" class="section-title">Achievements &amp; Certifications</h2>
-          <p class="section-desc">Academic excellence, professional training certificates, and technical milestones.</p>
-        </div>
-
-        <div class="achievements-grid">
-
-          <!-- Achievement 1: Internship Certificate Structure -->
-          <div class="achievement-card fade-up">
-            <div class="achievement-badge-icon" aria-hidden="true">📜</div>
-            <div class="achievement-body">
-              <div class="achievement-meta">
-                <span class="achievement-org">NVSKZEN INSTITUTE PRIVATE LIMITED</span>
-                <span class="achievement-date">Completed</span>
-              </div>
-              <h3>Web Developer Internship</h3>
-              <p>Completed professional software internship at NVSKZEN INSTITUTE PRIVATE LIMITED, delivering client-ready web modules.</p>
-              <div class="star-breakdown-grid">
-                <div class="star-cell">
-                  <div class="star-cell-label" style="color:var(--accent);">🎯 Situation &amp; Task</div>
-                  <p class="star-cell-desc">Needed accessible, fluid web interfaces tailored for cross-platform users with high-efficiency rendering standards.</p>
-                </div>
-                <div class="star-cell">
-                  <div class="star-cell-label" style="color:#38bdf8;">⚙️ Action Taken</div>
-                  <p class="star-cell-desc">Architected modular CSS3 Flexbox/Grid component layouts, optimized DOM event handlers, and conducted Git versioning.</p>
-                </div>
-                <div class="star-cell">
-                  <div class="star-cell-label" style="color:#a855f7;">⚡ Tech Applied</div>
-                  <p class="star-cell-desc">HTML5, modern CSS3 animations, JavaScript DOM manipulation, responsive UI audits, and cross-browser testing.</p>
-                </div>
-                <div class="star-cell">
-                  <div class="star-cell-label" style="color:#34d399;">🏆 Measurable Result</div>
-                  <p class="star-cell-desc">Shipped production modules with 100% responsive device compliance and zero layout regression on mobile.</p>
-                </div>
-              </div>
-              <div class="achievement-action">
-                <a href="about.html" class="btn btn-outline achievement-btn">
-                  <span>View Details</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Achievement 2: Academic Education History -->
-          <div class="achievement-card fade-up">
-            <div class="achievement-badge-icon" aria-hidden="true">🎓</div>
-            <div class="achievement-body">
-              <div class="achievement-meta">
-                <span class="achievement-org">Academic Qualifications</span>
-                <span class="achievement-date">SKCET · SDPC · CBSE</span>
-              </div>
-              <h3>B.E. CSE, Diploma in IT &amp; CBSE 10th</h3>
-              <p style="margin-bottom:10px;">
-                <strong>• Present — B.E. Computer Science &amp; Engineering (CSE):</strong> Sri Krishna College of Engineering and Technology (SKCET) — Data Structures, Algorithms, SQL DBMS, AI/ML, and System Architecture.
-              </p>
-              <p style="margin-bottom:10px;">
-                <strong>• 2023 – 2026 — Diploma in Information Technology (IT):</strong> Sri Durgadevi Polytechnic College — Computer Networking, Web Engineering, Operating Systems, and Database Systems.
-              </p>
-              <p>
-                <strong>• Schooling — Class 10th (CBSE):</strong> Naalanda Public School (CBSE) — Secondary schooling foundation in Mathematics, Science, and Computer Applications.
-              </p>
-              <div class="achievement-action">
-                <a href="about.html" class="btn btn-outline achievement-btn">
-                  <span>View Academic Timeline</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Achievement 3: Verified Certifications Portfolio -->
-          <div class="achievement-card fade-up">
-            <div class="achievement-badge-icon" aria-hidden="true">🏆</div>
-            <div class="achievement-body">
-              <div class="achievement-meta">
-                <span class="achievement-org">16 Global Issuers · Verified</span>
-                <span class="achievement-date">20 Certificates</span>
-              </div>
-              <h3>Industry Certifications &amp; Job Simulations</h3>
-              <p style="margin-bottom:10px;">
-                <strong>☁️ Cloud &amp; DevOps:</strong> AWS Certified Cloud Practitioner (CLF-C02), DevOps on AWS, Alison DevOps Fundamentals (CPD).
-              </p>
-              <p style="margin-bottom:10px;">
-                <strong>🔐 Cybersecurity:</strong> Deloitte Cyber Internship, TATA x Forage Cybersecurity Analyst, OpenLearn (24-Hr), WsCube Tech, VaultofCodes Ethical Hacking.
-              </p>
-              <p>
-                <strong>🤖 AI, Data &amp; Web:</strong> Infosys Generative AI, GUVI x HCL Data Analytics (Excel, Power BI, Tableau), British Airways Data Science, TATA Data Visualization, HP LIFE AI, Microsoft Digital Skills (45 Hrs), IBM SkillsBuild, LetsUpgrade JS &amp; Prompt Engineering, OfficeMaster Excel AI.
-              </p>
-              <div class="achievement-action">
-                <a href="certificates.html" class="btn btn-primary achievement-btn">
-                  <span>View All 20 Certificates →</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ SERVICES & PACKAGES SECTION ════════════════ -->
-    <section class="section" id="services-packages" aria-labelledby="services-packages-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-marker">05 // Services &amp; Packages</div>
-          <h2 id="services-packages-heading" class="section-title">Services &amp; Web Packages</h2>
-          <p class="section-desc">Transparent, production-grade solutions tailored for businesses, startups, and individuals.</p>
-        </div>
-
-        <div class="services-tier-grid">
-
-          <!-- Tier 1: Basic Website Package -->
-          <div class="service-tier-card fade-up">
-            <div class="tier-header">
-              <div class="tier-icon-wrap" aria-hidden="true">🌐</div>
-              <span class="tier-tag">Starter &amp; Portfolio</span>
-              <h3 class="tier-title">Basic Website</h3>
-              <p class="tier-desc">Clean, responsive web presence designed to showcase personal brand or business with optimal performance and SEO setup.</p>
-              <div class="tier-timeline-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                3 - 5 Days Delivery
-              </div>
-            </div>
-            <div class="tier-divider"></div>
-            <ul class="tier-features-list">
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Up to 5 Fully Responsive Pages
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Modern Cyber UI &amp; Custom Aesthetics
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Contact Form &amp; Social Links Integration
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Cross-Browser &amp; Mobile Optimization
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Basic SEO &amp; OpenGraph Meta Setup
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Production Deployment on Vercel / Netlify
-              </li>
-            </ul>
-            <div class="tier-action-wrap">
-              <a href="contact.html?service=basic" class="tier-btn tier-btn-outline">
-                <span>Choose Basic</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Tier 2: Business Website Package (Featured) -->
-          <div class="service-tier-card tier-featured fade-up">
-            <span class="service-featured-badge">★ Most Popular</span>
-            <div class="tier-header">
-              <div class="tier-icon-wrap icon-featured" aria-hidden="true">⚡</div>
-              <span class="tier-tag" style="color:#ff3366;">Business &amp; Growth</span>
-              <h3 class="tier-title">Business Website</h3>
-              <p class="tier-desc">High-impact web solutions with advanced interactivity, custom animations, content management, and performance tuning.</p>
-              <div class="tier-timeline-pill" style="color:#ff3366;border-color:rgba(255,0,85,0.3);background:rgba(255,0,85,0.08);">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                7 - 10 Days Delivery
-              </div>
-            </div>
-            <div class="tier-divider"></div>
-            <ul class="tier-features-list">
-              <li class="highlight">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Up to 8 - 10 Custom Responsive Pages
-              </li>
-              <li class="highlight">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                High-Conversion UI / UX Engineering
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Custom Interactive Components &amp; Animations
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Database Connectivity &amp; Form Lead Routing
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Comprehensive Speed Optimization (90+ CWV)
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Advanced SEO, Analytics &amp; Domain Setup
-              </li>
-              <li class="highlight">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                30-Day Post-Launch Maintenance &amp; Support
-              </li>
-            </ul>
-            <div class="tier-action-wrap">
-              <a href="contact.html?service=business" class="tier-btn tier-btn-featured">
-                <span>Choose Business</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Tier 3: Custom Web Application -->
-          <div class="service-tier-card fade-up">
-            <div class="tier-header">
-              <div class="tier-icon-wrap icon-custom" aria-hidden="true">🚀</div>
-              <span class="tier-tag" style="color:#34d399;">Full-Stack &amp; Logic</span>
-              <h3 class="tier-title">Custom Web App</h3>
-              <p class="tier-desc">End-to-end web applications with relational database architecture, user workflows, API integration, and rock-solid backend logic.</p>
-              <div class="tier-timeline-pill" style="color:#34d399;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.08);">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                14 - 21 Days Delivery
-              </div>
-            </div>
-            <div class="tier-divider"></div>
-            <ul class="tier-features-list">
-              <li class="highlight">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Full-Stack Architecture (React + Python / Java)
-              </li>
-              <li class="highlight">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Normalized Relational SQL Database (3NF)
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Secure CRUD Workflows &amp; Transaction ACID
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                RESTful API Endpoints &amp; State Management
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Admin Control Panels &amp; Role-Based Logic
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Hardware / IoT Bluetooth Integration Support
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                End-to-End Testing &amp; Cloud Deployment
-              </li>
-            </ul>
-            <div class="tier-action-wrap">
-              <a href="contact.html?service=custom" class="tier-btn tier-btn-primary">
-                <span>Build Custom App</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ WHY WORK WITH ME SECTION ════════════════ -->
-    <section class="section" id="why-me" aria-labelledby="why-me-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-marker">06 // Why Work With Me</div>
-          <h2 id="why-me-heading" class="section-title">Why Work With Me</h2>
-          <p class="section-desc">Reliable engineering, transparent communication, and business-focused development.</p>
-        </div>
-
-        <div class="why-me-grid">
-
-          <!-- Card 1: Business-Focused Development -->
-          <div class="why-me-card accent-crimson fade-up">
-            <div class="why-me-top">
-              <div class="why-me-icon-wrap icon-crimson" aria-hidden="true">💼</div>
-              <span class="why-me-badge badge-crimson">Value Driven</span>
-            </div>
-            <h3>Business-Focused Development</h3>
-            <p>I don't just write code; I craft digital systems strictly aligned with your commercial objectives, conversion funnels, and user retention metrics.</p>
-          </div>
-
-          <!-- Card 2: Clean & Scalable Code -->
-          <div class="why-me-card accent-cyan fade-up">
-            <div class="why-me-top">
-              <div class="why-me-icon-wrap icon-cyan" aria-hidden="true">⚡</div>
-              <span class="why-me-badge badge-cyan">Clean Code</span>
-            </div>
-            <h3>Clean &amp; Scalable Code</h3>
-            <p>Built with structured OOP design principles, normalized SQL architectures, and modular component hierarchies that grow effortlessly with traffic.</p>
-          </div>
-
-          <!-- Card 3: Clear Communication -->
-          <div class="why-me-card accent-crimson fade-up">
-            <div class="why-me-top">
-              <div class="why-me-icon-wrap icon-crimson" aria-hidden="true">💬</div>
-              <span class="why-me-badge badge-crimson">Transparent</span>
-            </div>
-            <h3>Clear Communication</h3>
-            <p>Fast 24-hour response turnaround, regular milestone demo links, crystal-clear progress updates, and zero technical jargon barriers.</p>
-          </div>
-
-          <!-- Card 4: Performance Optimization -->
-          <div class="why-me-card accent-cyan fade-up">
-            <div class="why-me-top">
-              <div class="why-me-icon-wrap icon-cyan" aria-hidden="true">🎯</div>
-              <span class="why-me-badge badge-cyan">Lightning Fast</span>
-            </div>
-            <h3>Performance Optimization</h3>
-            <p>Every millisecond counts. Optimized asset bundling, clean DOM structures, fluid 60fps animations, and zero bloat for instant page loads.</p>
-          </div>
-
-          <!-- Card 5: Startup Mindset & Reliability -->
-          <div class="why-me-card accent-green fade-up">
-            <div class="why-me-top">
-              <div class="why-me-icon-wrap icon-green" aria-hidden="true">🛡️</div>
-              <span class="why-me-badge badge-green">Reliability</span>
-            </div>
-            <h3>Startup Mindset &amp; Reliability</h3>
-            <p>Tackling complex challenges with high agility, resourcefulness, and end-to-end accountability from initial prototype to live deployment.</p>
-          </div>
-
-          <!-- Card 6: Post-Launch Support & Care -->
-          <div class="why-me-card accent-cyan fade-up">
-            <div class="why-me-top">
-              <div class="why-me-icon-wrap icon-cyan" aria-hidden="true">🤝</div>
-              <span class="why-me-badge badge-cyan">Long Term</span>
-            </div>
-            <h3>Post-Launch Support &amp; Care</h3>
-            <p>Support doesn't end on launch day. I ensure smooth technical handoffs, proactive bug fixes, deployment monitoring, and documentation.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ CLIENT TESTIMONIALS & REVIEWS ════════════════ -->
-    <section class="section" id="testimonials" aria-labelledby="testimonials-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-marker">07 // Client Feedback &amp; Endorsements</div>
-          <h2 id="testimonials-heading" class="section-title">Client Feedback &amp; Reviews</h2>
-          <p class="section-desc">Direct feedback and endorsements from internship supervisors, project stakeholders, and technical collaborators.</p>
-        </div>
-
-        <div class="testimonials-grid">
-
-          <!-- Review 1: NVSKZEN Internship Supervisor -->
-          <div class="testimonial-card fade-up">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-tag">Web Development</span>
-            </div>
-            <p class="testimonial-quote">
-              "Goutham demonstrated remarkable technical agility during his internship. He architected clean, responsive UI layouts, solved complex styling challenges, and connected backend logic with high reliability."
-            </p>
-            <div class="testimonial-author-wrap">
-              <div class="testimonial-avatar" aria-hidden="true">💼</div>
-              <div class="testimonial-meta">
-                <h4>Project Supervisor &amp; Team Lead</h4>
-                <span>NVSKZEN INSTITUTE PRIVATE LIMITED</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Review 2: Startup Project Lead -->
-          <div class="testimonial-card fade-up">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-tag">SQL &amp; Web App</span>
-            </div>
-            <p class="testimonial-quote">
-              "The restaurant web application and database architecture Goutham built exceeded our expectations. The SQL schema is normalized, fast, and handled live ordering transactions without a single data glitch."
-            </p>
-            <div class="testimonial-author-wrap">
-              <div class="testimonial-avatar" aria-hidden="true">🍽️</div>
-              <div class="testimonial-meta">
-                <h4>Startup Lead / Client Project</h4>
-                <span>Restaurant Management Solutions</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Review 3: Hardware / IoT Project Partner -->
-          <div class="testimonial-card fade-up">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-tag">IoT &amp; AI Integration</span>
-            </div>
-            <p class="testimonial-quote">
-              "Working with Goutham on the IoT AI Chatbot was seamless. His ability to bridge low-level C/C++ hardware protocols with Python NLP controllers is rare and delivers dependable physical automation."
-            </p>
-            <div class="testimonial-author-wrap">
-              <div class="testimonial-avatar" aria-hidden="true">🤖</div>
-              <div class="testimonial-meta">
-                <h4>Engineering Collaborator</h4>
-                <span>SKCET Engineering Project Lab</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Review 4: Freelance Client -->
-          <div class="testimonial-card fade-up">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-tag">Fast Delivery</span>
-            </div>
-            <p class="testimonial-quote">
-              "Speed, clear communication, and modern cyber aesthetics. Goutham delivered our custom web portal ahead of deadline with perfect mobile responsiveness and zero friction throughout."
-            </p>
-            <div class="testimonial-author-wrap">
-              <div class="testimonial-avatar" aria-hidden="true">🚀</div>
-              <div class="testimonial-meta">
-                <h4>Digital Client Engagement</h4>
-                <span>Independent Web Project</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ FAQ ACCORDION SECTION ════════════════ -->
-    <section class="section" id="faq" aria-labelledby="faq-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">Frequently Asked Questions</div>
-          <h2 id="faq-heading" class="section-title">Common Questions</h2>
-          <p class="section-desc">Quick answers about my availability, skills, and project experience.</p>
-        </div>
-
-        <div class="faq-list">
-
-          <div class="faq-item fade-up">
-            <button class="faq-question" aria-expanded="false">
-              <span>What is your professional experience?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>I worked as a <strong>Web Developer Intern at NVSKZEN INSTITUTE PRIVATE LIMITED</strong> where I developed responsive web pages, created interactive UI components, and worked with modern web technologies.</p>
-            </div>
-          </div>
-
-          <div class="faq-item fade-up">
-            <button class="faq-question" aria-expanded="false">
-              <span>Are you available for full-time roles or internships?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes! I am actively looking for software development roles, internships, and freelance projects. Feel free to reach out via the Contact page or email me at <strong>gowtham57845@gmail.com</strong>.</p>
-            </div>
-          </div>
-
-          <div class="faq-item fade-up">
-            <button class="faq-question" aria-expanded="false">
-              <span>What is your primary programming stack?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>My core programming stack includes <strong>Java, Python, C, C++, SQL, React, and CSS</strong>. I specialize in backend logic, database schema design, and responsive frontend applications.</p>
-            </div>
-          </div>
-
-          <div class="faq-item fade-up">
-            <button class="faq-question" aria-expanded="false">
-              <span>How do you handle database persistence and SQL?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>I design normalized relational database schemas with primary/foreign keys, write indexed SQL queries, and integrate secure CRUD operations into web applications for real-time inventory, user, or order tracking.</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ CTA BANNER ════════════════ -->
-    <section class="section container" aria-label="Call to action">
-      <div class="cta-banner fade-up">
-        <div class="section-tag" style="margin-bottom:1rem;">Let's Connect</div>
+      <div class="cta-banner spotlight-card fade-up">
+        <div class="section-tag" style="margin-bottom:0.8rem;">Open to Opportunities</div>
         <h2>Ready to build something remarkable?</h2>
-        <p>Whether you have an exciting software project, an open role, or just want to network — my inbox is always open.</p>
+        <p>Whether you're hiring for Full-Stack / AI Engineering roles or looking to ship a custom product, my inbox is open.</p>
         <div class="cta-buttons">
           <a href="contact.html" class="btn btn-primary">Start a Conversation →</a>
-          <a href="https://github.com/Gouthamdc2007" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Check GitHub</a>
+          <a href="services.html" class="btn btn-outline">Services &amp; Reviews</a>
+          <a href="https://github.com/Gouthamdc2007" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub ↗</a>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- ATS RESUME QUICK-PREVIEW & PRINT-TO-PDF MODAL -->
+  <div class="resume-modal-overlay" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="resume-modal-box">
+      <div class="resume-toolbar">
+        <span id="resume-modal-title" style="font-family:var(--font-mono);font-size:0.84rem;font-weight:700;">ATS Resume Preview — Goutham Kumar SK</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="print-resume-btn" class="btn btn-primary" style="padding:7px 16px;font-size:0.8rem;">Print / Save PDF</button>
+          <button type="button" id="close-resume-btn" class="btn btn-outline" style="padding:7px 14px;font-size:0.8rem;color:#fff;border-color:rgba(255,255,255,0.25);">Close</button>
+        </div>
+      </div>
+      <div class="resume-scroll-area">
+        <div class="resume-sheet">
+          <h2>GOUTHAM KUMAR SK</h2>
+          <div class="resume-contact-line">
+            Tamil Nadu, India &nbsp;|&nbsp; gowtham57845@gmail.com &nbsp;|&nbsp; github.com/Gouthamdc2007 &nbsp;|&nbsp; linkedin.com/in/goutham-kumar-s-k-790884340
+          </div>
+
+          <div class="resume-sec-title">Summary</div>
+          <p style="font-size:0.86rem;margin-bottom:8px;">
+            Full-Stack Software Engineer and AI Builder with internship experience at NVSKZEN INSTITUTE PRIVATE LIMITED. Proven track record shipping 15+ projects across AI Agents (LangGraph/Ollama), Quantitative FinTech (FastAPI/XGBoost), Statutory Tax Automation (Next.js/PostgreSQL), E-Commerce (Firestore), and 3D WebGL Computer Vision (Three.js/MediaPipe).
+          </p>
+
+          <div class="resume-sec-title">Education</div>
+          <div class="resume-row"><strong>Sri Krishna College of Engineering and Technology (SKCET) — B.E. Computer Science &amp; Engineering</strong><span>Present</span></div>
+          <div class="resume-row"><strong>Sri Durgadevi Polytechnic College — Diploma in Information Technology</strong><span>2023 – 2026</span></div>
+          <div class="resume-row"><strong>Naalanda Public School (CBSE) — Class 10th (SSLC)</strong><span>Completed</span></div>
+
+          <div class="resume-sec-title">Experience</div>
+          <div class="resume-row"><strong>Web Developer (Intern) — NVSKZEN INSTITUTE PRIVATE LIMITED</strong><span>Industry Internship</span></div>
+          <ul class="resume-list">
+            <li>Architected responsive CSS3 Flexbox/Grid interfaces and modular JavaScript UI components with 100% mobile compliance.</li>
+            <li>Streamlined DOM execution and collaborated via Git version control for client-ready web deployments.</li>
+          </ul>
+
+          <div class="resume-sec-title">Selected Engineering Projects</div>
+          <ul class="resume-list">
+            <li><strong>BharatVest AI (Python, FastAPI, XGBoost, React, TypeScript):</strong> Indian Stock (NSE/BSE) &amp; Mutual Fund ML intelligence platform with horizon-embargo walk-forward backtesting and AI assistant.</li>
+            <li><strong>XEN AI AGENT (LangGraph, Ollama, FastAPI, React 19 PWA, SQLite WAL):</strong> Local-first human-in-the-loop OS control agent with Jarvis HUD, voice control, QR mobile pairing, and audit logging.</li>
+            <li><strong>LedgerPilot AI (Next.js 16, FastAPI, PostgreSQL, Docker):</strong> CA accounting &amp; GST/Income-tax Act 2025 compliance automation enforcing double-entry NUMERIC(18,2) precision and Four-Eyes RBAC.</li>
+            <li><strong>SpendWise (React, TypeScript, Node.js, Express, JWT, Recharts):</strong> Personal finance SaaS with per-account encrypted storage and automated jsPDF reporting.</li>
+            <li><strong>Celestial Companion &amp; GenZ Library:</strong> Real-time 60Hz MediaPipe 3D face-tracking Three.js avatar; PHP 8 + MySQL/SQLite e-library portal cataloguing 50+ books.</li>
+          </ul>
+
+          <div class="resume-sec-title">Technical Skills &amp; Certifications</div>
+          <p style="font-size:0.85rem;margin-bottom:6px;"><strong>Languages &amp; Frameworks:</strong> Python, TypeScript, JavaScript, Java, C, C++, PHP 8, React 19, Next.js 16, FastAPI, Node.js, Express, Tailwind CSS, Three.js, LangGraph, XGBoost.</p>
+          <p style="font-size:0.85rem;margin-bottom:6px;"><strong>Databases &amp; Tools:</strong> PostgreSQL, MySQL, SQLite WAL, Google Cloud Firestore, Docker, Git, GitHub, Vercel, Ollama.</p>
+          <p style="font-size:0.85rem;"><strong>Selected Certifications (20 Verified):</strong> AWS Certified Cloud Practitioner (CLF-C02), DevOps on AWS, Deloitte Cyber Internship, TATA Cybersecurity &amp; Data Visualization, British Airways Data Science, Infosys Generative AI, GUVI x HCL Data Analytics, IBM SkillsBuild, Microsoft Digital Skills (45 Hrs).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- BACK TO TOP -->
   <button id="back-to-top" aria-label="Back to top">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 
-  <!-- ════════════════ RICH FOOTER ════════════════ -->
+  <!-- FOOTER -->
   <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
-
         <div class="footer-brand">
           <div class="nav-logo">
             <div class="nav-logo-mark">GK</div>
             <span class="nav-logo-text">Goutham <em>Kumar</em></span>
           </div>
-          <p>
-            Web Developer &amp; Software Engineer (Ex-Intern @ NVSKZEN INSTITUTE PVT LTD) specializing in Web Applications, SQL Backends, and IoT.
-          </p>
+          <p>Software Engineer specializing in Full-Stack Web Applications, AI Automation Agents, Quantitative FinTech, and SQL Systems.</p>
         </div>
-
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul class="footer-links">
@@ -1483,10 +739,10 @@
             <li><a href="projects.html">Projects</a></li>
             <li><a href="skills.html">Skills &amp; Tech</a></li>
             <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="services.html">Services &amp; FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
           <h4>Contact &amp; Social</h4>
           <ul class="footer-links">
@@ -1495,11 +751,10 @@
             <li><a href="https://www.linkedin.com/in/goutham-kumar-s-k-790884340/" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a></li>
           </ul>
         </div>
-
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">© <span class="footer-year">2024</span> <strong>Goutham Kumar SK</strong>. All rights reserved.</p>
+        <p class="footer-copy">© <span class="footer-year">2026</span> <strong>Goutham Kumar SK</strong>. All rights reserved.</p>
         <div class="socials" aria-label="Social links">
           <a href="https://github.com/Gouthamdc2007" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1518,5 +773,3 @@
   <script src="main.js"></script>
 </body>
 </html>
-
-

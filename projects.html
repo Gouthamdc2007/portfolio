@@ -1,5 +1,5 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,7 +19,7 @@
   <div id="cursor-dot"  aria-hidden="true"></div>
   <div id="cursor-ring" aria-hidden="true"></div>
 
-  <!-- NAVBAR -->
+    <!-- NAVBAR -->
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
       <a href="index.html" class="nav-logo" aria-label="Goutham Kumar SK — Home">
@@ -32,11 +32,16 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="certificates.html">Certificates</a></li>
-        <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
       </ul>
-      <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-right-controls">
+        <button class="icon-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle Light/Dark theme" title="Toggle Light/Dark Theme"></button>
+        <button class="icon-toggle-btn" id="sound-toggle" type="button" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound"></button>
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
   <nav class="nav-mobile" id="mobile-menu" aria-label="Mobile navigation">
@@ -45,6 +50,7 @@
     <a href="projects.html">Projects</a>
     <a href="skills.html">Skills</a>
     <a href="certificates.html">Certificates</a>
+    <a href="services.html">Services</a>
     <a href="contact.html">Contact</a>
   </nav>
 
@@ -62,6 +68,10 @@
 
     <!-- CATEGORY FILTER BAR -->
     <div class="container fade-up">
+      <div class="project-search-wrap">
+        <svg class="project-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="project-search" class="project-search-input" placeholder="Search projects by name, FastAPI, LangGraph, Three.js, SQL..." aria-label="Search projects" />
+      </div>
       <div class="project-filters" role="tablist" aria-label="Filter projects by category">
         <button class="project-filter-btn active" data-filter="all" type="button">All Projects (15)</button>
         <button class="project-filter-btn" data-filter="ai" type="button">🤖 AI &amp; ML Agents</button>
@@ -79,7 +89,7 @@
         <div id="projects-archive-list" style="display:flex;flex-direction:column;gap:var(--s4);text-align:left;">
 
             <!-- ══════════════ PROJECT 01: BharatVest AI ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-bharatvest" data-category="ai fintech" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-bharatvest" data-category="ai fintech" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-fintech" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   📈
@@ -137,7 +147,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 02: XEN AI AGENT ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-xen-ai" data-category="ai" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-xen-ai" data-category="ai" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-ai" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🤖
@@ -195,7 +205,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 03: LedgerPilot AI ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-ledgerpilot" data-category="ai fintech" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-ledgerpilot" data-category="ai fintech" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-fintech" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🧾
@@ -253,7 +263,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 04: SpendWise ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-spendwise" data-category="fintech" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-spendwise" data-category="fintech" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-eco" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   💰
@@ -306,7 +316,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 05: Saraswathi Kitchen ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-saraswathi" data-category="web" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-saraswathi" data-category="web" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-ecommerce" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🍲
@@ -356,7 +366,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 06: Celestial Companion ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-celestial" data-category="ai 3d" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-celestial" data-category="ai 3d" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-3d" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   ✨
@@ -407,7 +417,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 07: Operation Shadow Strike ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-shadowstrike" data-category="3d" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-shadowstrike" data-category="3d" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-game" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🎯
@@ -439,7 +449,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 08: Zero-G Shooter & Aero-Drift ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-zerog" data-category="3d" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-zerog" data-category="3d" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-game" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🚀
@@ -471,7 +481,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 09: GenZ Library ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-genz" data-category="web" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-genz" data-category="web" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-library" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   ⚡
@@ -503,7 +513,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 10: Global Speed+ ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-speed" data-category="systems" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-speed" data-category="systems" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-speed" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   ⚡
@@ -535,7 +545,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 11: SkyPulse Pro ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-weather" data-category="web systems" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-weather" data-category="web systems" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-weather" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🌦️
@@ -566,7 +576,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 12: EcoTrack AI ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-ecotrack" data-category="ai web" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-ecotrack" data-category="ai web" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-eco" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🌱
@@ -598,7 +608,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 13: Spice Route ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-spiceroute" data-category="web" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-spiceroute" data-category="web" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-restaurant" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🍽️
@@ -629,7 +639,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 14: Attendance Portal ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-attendance" data-category="web systems" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-attendance" data-category="web systems" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-library" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🎓
@@ -659,7 +669,7 @@
             </article>
 
             <!-- ══════════════ PROJECT 15: IoT AI Chatbot ══════════════ -->
-            <article class="card project-archive-card fade-up" id="proj-iot" data-category="ai systems" style="padding:var(--s5);">
+            <article class="card project-archive-card spotlight-card fade-up" id="proj-iot" data-category="ai systems" style="padding:var(--s5);">
               <div class="proj-layout-grid">
                 <div class="project-thumb thumb-iot" style="height:220px;border-radius:var(--radius-m);" aria-hidden="true">
                   🤖

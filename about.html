@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,7 +19,7 @@
   <div id="cursor-dot"  aria-hidden="true"></div>
   <div id="cursor-ring" aria-hidden="true"></div>
 
-  <!-- NAVBAR -->
+    <!-- NAVBAR -->
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
       <a href="index.html" class="nav-logo" aria-label="Goutham Kumar SK — Home">
@@ -32,11 +32,16 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="certificates.html">Certificates</a></li>
-        <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
       </ul>
-      <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-right-controls">
+        <button class="icon-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle Light/Dark theme" title="Toggle Light/Dark Theme"></button>
+        <button class="icon-toggle-btn" id="sound-toggle" type="button" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound"></button>
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
   <nav class="nav-mobile" id="mobile-menu" aria-label="Mobile navigation">
@@ -45,6 +50,7 @@
     <a href="projects.html">Projects</a>
     <a href="skills.html">Skills</a>
     <a href="certificates.html">Certificates</a>
+    <a href="services.html">Services</a>
     <a href="contact.html">Contact</a>
   </nav>
 

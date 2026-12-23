@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,7 +19,7 @@
   <div id="cursor-dot"  aria-hidden="true"></div>
   <div id="cursor-ring" aria-hidden="true"></div>
 
-  <!-- NAVBAR -->
+    <!-- NAVBAR -->
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
       <a href="index.html" class="nav-logo" aria-label="Goutham Kumar SK — Home">
@@ -32,11 +32,16 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="certificates.html">Certificates</a></li>
-        <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
       </ul>
-      <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-right-controls">
+        <button class="icon-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle Light/Dark theme" title="Toggle Light/Dark Theme"></button>
+        <button class="icon-toggle-btn" id="sound-toggle" type="button" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound"></button>
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
   <nav class="nav-mobile" id="mobile-menu" aria-label="Mobile navigation">
@@ -45,6 +50,7 @@
     <a href="projects.html">Projects</a>
     <a href="skills.html">Skills</a>
     <a href="certificates.html">Certificates</a>
+    <a href="services.html">Services</a>
     <a href="contact.html">Contact</a>
   </nav>
 
@@ -74,7 +80,7 @@
         <div class="skills-grid" style="margin-bottom:var(--s5);">
 
           <!-- Java -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">☕</span>
@@ -89,7 +95,7 @@
           </div>
 
           <!-- Python -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">🐍</span>
@@ -104,7 +110,7 @@
           </div>
 
           <!-- SQL -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">🗄️</span>
@@ -119,7 +125,7 @@
           </div>
 
           <!-- C -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">⚙️</span>
@@ -134,7 +140,7 @@
           </div>
 
           <!-- C++ -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">🔧</span>
@@ -149,7 +155,7 @@
           </div>
 
           <!-- React -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">⚛️</span>
@@ -164,7 +170,7 @@
           </div>
 
           <!-- CSS3 -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">🎨</span>
@@ -179,7 +185,7 @@
           </div>
 
           <!-- TypeScript -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">🔷</span>
@@ -194,7 +200,7 @@
           </div>
 
           <!-- FastAPI & Node.js -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">⚡</span>
@@ -209,7 +215,7 @@
           </div>
 
           <!-- AI Agents & ML -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">🧠</span>
@@ -224,7 +230,7 @@
           </div>
 
           <!-- Three.js & WebGL -->
-          <div class="skill-card-detailed fade-up">
+          <div class="skill-card-detailed spotlight-card fade-up">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="font-size:1.8rem;" aria-hidden="true">🎮</span>
@@ -251,7 +257,7 @@
         <div class="services-grid fade-up" style="margin-bottom:var(--s5);">
 
             <!-- 1. Web Postcard -->
-            <div class="skill-envelope-card">
+            <div class="skill-envelope-card spotlight-card">
               <div class="envelope-header">
                 <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">🌐</div>
                 <span class="envelope-badge">Module #01</span>
@@ -268,7 +274,7 @@
             </div>
 
             <!-- 2. Database & Backend Postcard -->
-            <div class="skill-envelope-card">
+            <div class="skill-envelope-card spotlight-card">
               <div class="envelope-header">
                 <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">🗄️</div>
                 <span class="envelope-badge">Module #02</span>
@@ -285,7 +291,7 @@
             </div>
 
             <!-- 3. IoT, AI & Systems Postcard -->
-            <div class="skill-envelope-card">
+            <div class="skill-envelope-card spotlight-card">
               <div class="envelope-header">
                 <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">🤖</div>
                 <span class="envelope-badge">Module #03</span>
@@ -302,7 +308,7 @@
             </div>
 
             <!-- 4. Programming & Architecture Postcard -->
-            <div class="skill-envelope-card">
+            <div class="skill-envelope-card spotlight-card">
               <div class="envelope-header">
                 <div class="service-icon" style="margin-bottom:0;" aria-hidden="true">💻</div>
                 <span class="envelope-badge">Module #04</span>

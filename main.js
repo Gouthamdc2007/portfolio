@@ -1,15 +1,64 @@
 /* ================================================
-   PORTFOLIO — main.js  v5
-   Ultra-responsive Click Sounds · Custom Cursor · FAQ · Counters
+   PORTFOLIO — main.js  v6 (Executive Monochrome UX)
+   Theme Switcher · Opt-In Sound · Spotlight · Resume Modal · Filters · FormSubmit
    ================================================ */
 
 (function () {
   'use strict';
 
-  // ─── AUDIO ENGINE (LOUD & CRISP ON ALL CLICKS) ──
+  // ─── LIGHT / DARK THEME ENGINE ──────────────────
+  const rootEl = document.documentElement;
+  const savedTheme = localStorage.getItem('portfolio_theme') || 'dark';
+  rootEl.setAttribute('data-theme', savedTheme);
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function updateThemeButton(btn, theme) {
+    if (!btn) return;
+    btn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+    btn.title = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+  }
+
+  const themeBtn = document.getElementById('theme-toggle');
+  updateThemeButton(themeBtn, savedTheme);
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', next);
+      localStorage.setItem('portfolio_theme', next);
+      updateThemeButton(themeBtn, next);
+      playClickSound('nav');
+    });
+  }
+
+  // ─── OPT-IN AUDIO ENGINE (DEFAULT OFF FOR PROFESSIONAL UX) ──
   let audioCtx = null;
+  let soundEnabled = localStorage.getItem('portfolio_sound') === 'on';
+
+  const SOUND_OFF_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+  const SOUND_ON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+
+  function updateSoundButton(btn) {
+    if (!btn) return;
+    btn.innerHTML = soundEnabled ? SOUND_ON_SVG : SOUND_OFF_SVG;
+    btn.classList.toggle('active-sound', soundEnabled);
+    btn.title = soundEnabled ? 'UI Sound: On (Click to mute)' : 'UI Sound: Off (Click to enable)';
+  }
+
+  const soundBtn = document.getElementById('sound-toggle');
+  updateSoundButton(soundBtn);
+  if (soundBtn) {
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('portfolio_sound', soundEnabled ? 'on' : 'off');
+      updateSoundButton(soundBtn);
+      if (soundEnabled) playClickSound('nav');
+    });
+  }
 
   function initAudio() {
+    if (!soundEnabled) return;
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (AudioContextClass) {
@@ -21,191 +70,89 @@
     }
   }
 
-  // ─── SPECIAL UNIQUE PROFILE PHOTO SOUND EFFECT ───
   function playProfileSound() {
+    if (!soundEnabled) return;
     initAudio();
     if (!audioCtx) return;
-
     try {
       const now = audioCtx.currentTime;
-      // Futuristic 5-note harmonic chime arpeggio (C Major 9 sci-fi power-up chord)
-      const freqs = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+      const freqs = [523.25, 659.25, 783.99, 1046.50];
       freqs.forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        const noteTime = now + (idx * 0.055);
-
-        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        const noteTime = now + (idx * 0.05);
+        osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, noteTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.05, noteTime + 0.18);
-
         gain.gain.setValueAtTime(0.001, noteTime);
-        gain.gain.exponentialRampToValueAtTime(0.28, noteTime + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.28);
-
+        gain.gain.exponentialRampToValueAtTime(0.14, noteTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.22);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-
         osc.start(noteTime);
-        osc.stop(noteTime + 0.3);
+        osc.stop(noteTime + 0.24);
       });
     } catch (e) {}
   }
 
   function playClickSound(soundType) {
+    if (!soundEnabled) return;
     initAudio();
     if (!audioCtx) return;
-
     try {
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-
       osc.connect(gain);
       gain.connect(audioCtx.destination);
 
       if (soundType === 'button') {
-        // Crisp futuristic double-tone pop for buttons & CTAs
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(800, now);
-        osc.frequency.exponentialRampToValueAtTime(400, now + 0.08);
-        gain.gain.setValueAtTime(0.35, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        osc.start(now);
-        osc.stop(now + 0.09);
-      } else if (soundType === 'nav') {
-        // High crisp chirp for navbar links
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(650, now);
-        osc.frequency.exponentialRampToValueAtTime(950, now + 0.07);
-        gain.gain.setValueAtTime(0.28, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-        osc.start(now);
-        osc.stop(now + 0.08);
-      } else if (soundType === 'accordion') {
-        // Smooth swell for FAQ dropdowns
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(350, now);
-        osc.frequency.exponentialRampToValueAtTime(700, now + 0.1);
-        gain.gain.setValueAtTime(0.30, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.start(now);
-        osc.stop(now + 0.11);
-      } else {
-        // Universal crisp UI click sound for ANY element clicked
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(600, now);
-        osc.frequency.exponentialRampToValueAtTime(300, now + 0.06);
-        gain.gain.setValueAtTime(0.25, now);
+        osc.frequency.setValueAtTime(720, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.06);
+        gain.gain.setValueAtTime(0.16, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
         osc.start(now);
         osc.stop(now + 0.07);
+      } else if (soundType === 'nav') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(840, now + 0.05);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.05);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.06);
       }
     } catch (e) {}
   }
 
-  // Trigger sound on every single pointerdown & click anywhere on screen
   window.addEventListener('pointerdown', (e) => {
-    initAudio();
+    if (!soundEnabled) return;
     const target = e.target;
-    if (target.closest('.hero-photo-wrap, .hero-photo, .about-photo-container, .about-photo, .about-photo-inner')) {
+    if (target.closest('#sound-toggle')) return;
+    if (target.closest('.bento-avatar, .hero-photo-wrap, .about-photo-container')) {
       playProfileSound();
-      return;
-    }
-    if (target.closest('.faq-question')) {
-      playClickSound('accordion');
-    } else if (target.closest('button, .btn, .nav-cta, input[type="submit"]')) {
+    } else if (target.closest('button, .btn, .nav-cta')) {
       playClickSound('button');
     } else if (target.closest('.navbar a, .nav-mobile a')) {
       playClickSound('nav');
-    } else if (target.closest('a, .card, .channel-card, .skill-pill, .service-card')) {
-      playClickSound('button');
-    } else {
-      playClickSound('click');
     }
   }, { capture: true, passive: true });
 
-  // ─── AMBIENT CURSOR GLOW FOLLOWER ─────────────
-  const cursorDot  = document.getElementById('cursor-dot');
-  const cursorRing = document.getElementById('cursor-ring');
-  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-
-  if (isFinePointer && cursorDot && cursorRing) {
-    let mouseX = -100, mouseY = -100;
-    let ringX  = -100, ringY  = -100;
-    let hasMoved = false;
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!hasMoved) {
-        hasMoved = true;
-        cursorDot.style.opacity = '1';
-        cursorRing.style.opacity = '1';
-        ringX = mouseX;
-        ringY = mouseY;
-      }
-      cursorDot.style.left = mouseX + 'px';
-      cursorDot.style.top  = mouseY + 'px';
+  // ─── SUBTLE SPOTLIGHT CARD EFFECT ───────────────
+  document.querySelectorAll('.spotlight-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
     }, { passive: true });
-
-    function animateRing() {
-      if (hasMoved) {
-        ringX += (mouseX - ringX) * 0.18;
-        ringY += (mouseY - ringY) * 0.18;
-        cursorRing.style.left = ringX + 'px';
-        cursorRing.style.top  = ringY + 'px';
-      }
-      requestAnimationFrame(animateRing);
-    }
-    requestAnimationFrame(animateRing);
-
-    // Hover states on interactive items
-    const interactives = 'a, button, input, textarea, select, .card, .service-card, .postcard-box, .project-card, .skill-pill, .channel-card, .faq-question, .workflow-step, .stat-item';
-    document.querySelectorAll(interactives).forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursorDot.classList.add('hovering');
-        cursorRing.classList.add('hovering');
-      });
-      el.addEventListener('mouseleave', () => {
-        cursorDot.classList.remove('hovering');
-        cursorRing.classList.remove('hovering');
-      });
-    });
-
-    // Press down effect
-    document.addEventListener('mousedown', () => {
-      cursorDot.classList.add('clicking');
-      cursorRing.classList.add('clicking');
-    });
-    document.addEventListener('mouseup', () => {
-      cursorDot.classList.remove('clicking');
-      cursorRing.classList.remove('clicking');
-    });
-
-    document.addEventListener('mouseleave', () => {
-      cursorDot.style.opacity = '0';
-      cursorRing.style.opacity = '0';
-    });
-    document.addEventListener('mouseenter', () => {
-      if (hasMoved) {
-        cursorDot.style.opacity = '1';
-        cursorRing.style.opacity = '1';
-      }
-    });
-  }
-
-  // ─── CLICK RIPPLE ─────────────────────────────
-  document.addEventListener('click', (e) => {
-    const ripple = document.createElement('div');
-    ripple.className = 'ripple';
-    const size = 60;
-    ripple.style.cssText = `
-      width:${size}px; height:${size}px;
-      left:${e.clientX - size/2}px; top:${e.clientY - size/2}px;
-    `;
-    document.body.appendChild(ripple);
-    ripple.addEventListener('animationend', () => ripple.remove());
   });
 
   // ─── FAQ ACCORDION LOGIC ──────────────────────
@@ -265,7 +212,7 @@
         fadeObserver.unobserve(entry.target);
       }
     }),
-    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
   );
   document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
 
@@ -285,14 +232,14 @@
       deleting ? ci-- : ci++;
       if (!deleting && ci === word.length) { deleting = true; setTimeout(tick, 1800); return; }
       if (deleting && ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
-      setTimeout(tick, deleting ? 45 : 75);
+      setTimeout(tick, deleting ? 40 : 70);
     }
-    setTimeout(tick, 800);
+    setTimeout(tick, 600);
   }
 
   // ─── ANIMATED STAT COUNTERS ───────────────────
   function animateCounter(el, target, suffix) {
-    const dur = 1500, start = performance.now();
+    const dur = 1200, start = performance.now();
     function step(now) {
       const p    = Math.min((now - start) / dur, 1);
       const ease = 1 - Math.pow(1 - p, 3);
@@ -312,7 +259,82 @@
   }, { threshold: 0.3 });
   document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
 
-  // ─── CONTACT FORM & INTERACTIVE COMMS ─────────────────────────
+  // ─── SCANNABLE STACK TABS (index.html) ────────
+  const stackBtns = document.querySelectorAll('.stack-tab-btn');
+  const stackCards = document.querySelectorAll('.stack-item-card');
+  if (stackBtns.length && stackCards.length) {
+    stackBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stackBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.stack;
+        stackCards.forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.stackCat === cat) ? '' : 'none';
+        });
+      });
+    });
+  }
+
+  // ─── PROJECTS CATEGORY FILTER & SEARCH (projects.html) ──
+  const projFilterBtns = document.querySelectorAll('.project-filter-btn');
+  const projArchiveCards = document.querySelectorAll('.project-archive-card');
+  const projSearchInput = document.getElementById('project-search');
+  let activeProjFilter = 'all';
+
+  function applyProjectFilters() {
+    const q = projSearchInput ? projSearchInput.value.trim().toLowerCase() : '';
+    projArchiveCards.forEach(card => {
+      const cats = (card.dataset.category || '').split(/\s+/);
+      const catMatch = activeProjFilter === 'all' || cats.includes(activeProjFilter);
+      const textMatch = !q || card.textContent.toLowerCase().includes(q);
+      const show = catMatch && textMatch;
+      card.style.display = show ? '' : 'none';
+      if (show) card.classList.add('visible');
+    });
+  }
+
+  if (projFilterBtns.length && projArchiveCards.length) {
+    projFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        projFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeProjFilter = btn.dataset.filter || 'all';
+        applyProjectFilters();
+      });
+    });
+  }
+  if (projSearchInput && projArchiveCards.length) {
+    projSearchInput.addEventListener('input', applyProjectFilters);
+  }
+
+  // ─── ATS RESUME MODAL & PRINT TO PDF ──────────
+  const resumeModal = document.getElementById('resume-modal');
+  const openResumeBtn = document.getElementById('open-resume-btn');
+  const closeResumeBtn = document.getElementById('close-resume-btn');
+  const printResumeBtn = document.getElementById('print-resume-btn');
+
+  if (resumeModal && openResumeBtn) {
+    openResumeBtn.addEventListener('click', () => {
+      resumeModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    const closeResume = () => {
+      resumeModal.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+    if (closeResumeBtn) closeResumeBtn.addEventListener('click', closeResume);
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) closeResume();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && resumeModal.classList.contains('open')) closeResume();
+    });
+    if (printResumeBtn) {
+      printResumeBtn.addEventListener('click', () => window.print());
+    }
+  }
+
+  // ─── CONTACT FORM & INTERACTIVE COMMS ─────────
   const form       = document.getElementById('contact-form');
   const successMsg = document.getElementById('form-success');
   const msgInput   = document.getElementById('contact-message');
@@ -344,14 +366,13 @@
         playClickSound('nav');
         const label = btn.querySelector('.copy-label');
         const origText = label ? label.textContent : 'Copy';
-        if (label) label.textContent = '✓ Copied!';
+        if (label) label.textContent = '✓ Copied';
         btn.classList.add('copied');
         setTimeout(() => {
           if (label) label.textContent = origText;
           btn.classList.remove('copied');
         }, 2200);
       }).catch(() => {
-        // Fallback
         const textarea = document.createElement('textarea');
         textarea.value = email;
         document.body.appendChild(textarea);
@@ -359,7 +380,7 @@
         document.execCommand('copy');
         document.body.removeChild(textarea);
         const label = btn.querySelector('.copy-label');
-        if (label) label.textContent = '✓ Copied!';
+        if (label) label.textContent = '✓ Copied';
         btn.classList.add('copied');
         setTimeout(() => {
           if (label) label.textContent = 'Copy';
@@ -425,7 +446,6 @@
           setTimeout(() => { successMsg.style.display = 'none'; }, 9000);
         }
       } catch (err) {
-        // Fallback: standard form POST if fetch is intercepted
         try {
           form.submit();
         } catch (e2) {
@@ -435,107 +455,6 @@
       }
     });
   }
-
-  // ─── POSTCARD SKILLS MODAL SYSTEM ────────────
-  function openSkillsModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (!modal) return;
-    playClickSound('button');
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeSkillsModal(modal) {
-    if (!modal) return;
-    playClickSound('nav');
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  // Open on postcard click
-  document.querySelectorAll('.postcard-box[data-modal-target]').forEach(box => {
-    box.addEventListener('click', () => {
-      const targetId = box.getAttribute('data-modal-target');
-      openSkillsModal(targetId);
-    });
-    box.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const targetId = box.getAttribute('data-modal-target');
-        openSkillsModal(targetId);
-      }
-    });
-  });
-
-  // Close on close button click or overlay click
-  document.querySelectorAll('.skills-modal-overlay').forEach(overlay => {
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay || e.target.closest('.modal-close-btn')) {
-        closeSkillsModal(overlay);
-      }
-    });
-  });
-
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const activeModal = document.querySelector('.skills-modal-overlay.active');
-      if (activeModal) closeSkillsModal(activeModal);
-    }
-  });
-
-  // ─── INTERACTIVE THEME VAULT CONTROLLER (MAILBOX, LAUNCH BAY, DOSSIER, COMMS, CHIP DECK) ──
-  document.querySelectorAll('.skills-mailbox-vault, .interactive-theme-vault').forEach(vault => {
-    const toggleBtn = vault.querySelector('.mailbox-interactive-hub, .theme-vault-hub, #mailbox-toggle-btn');
-    const contentGrid = vault.querySelector('.skills-mailbox-content, .theme-vault-content, #skills-mailbox-grid');
-    const iconEl = vault.querySelector('#mailbox-icon, .theme-vault-icon');
-    const labelEl = vault.querySelector('#mailbox-btn-label, .theme-vault-btn-label');
-    const statusTag = vault.querySelector('#mailbox-status-tag, .theme-vault-status-tag');
-    const badgeEl = vault.querySelector('#mailbox-badge, .theme-vault-count-pill');
-
-    if (!toggleBtn || !contentGrid) return;
-
-    const closedIcon = vault.dataset.closedIcon || (iconEl ? iconEl.textContent.trim() : '📫');
-    const openIcon = vault.dataset.openIcon || '📬';
-    const closedLabel = vault.dataset.closedLabel || (labelEl ? labelEl.textContent.trim() : 'Open Vault');
-    const openLabel = vault.dataset.openLabel || 'Close Vault';
-    const closedStatus = vault.dataset.closedStatus || (statusTag ? statusTag.textContent.trim() : 'Vault Sealed');
-    const openStatus = vault.dataset.openStatus || 'Vault Unlocked · Contents Deployed';
-
-    function toggleVault(e) {
-      if (e) {
-        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-        if (e.type === 'keydown') e.preventDefault();
-      }
-
-      playClickSound('button');
-      const isOpen = contentGrid.classList.toggle('open');
-      if (contentGrid.classList.contains('services-grid') || contentGrid.classList.contains('projects-grid')) {
-        contentGrid.classList.toggle('grid-open', isOpen);
-      }
-      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      contentGrid.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-
-      if (isOpen) {
-        if (iconEl) iconEl.textContent = openIcon;
-        if (labelEl) labelEl.textContent = openLabel;
-        if (statusTag) statusTag.innerHTML = openStatus;
-        if (badgeEl) badgeEl.style.display = 'none';
-        vault.classList.add('vault-opened');
-      } else {
-        if (iconEl) iconEl.textContent = closedIcon;
-        if (labelEl) labelEl.textContent = closedLabel;
-        if (statusTag) statusTag.innerHTML = closedStatus;
-        if (badgeEl) badgeEl.style.display = 'inline-block';
-        vault.classList.remove('vault-opened');
-      }
-    }
-
-    toggleBtn.addEventListener('click', toggleVault);
-    toggleBtn.addEventListener('keydown', toggleVault);
-  });
 
   // ─── BACK TO TOP ──────────────────────────────
   const backBtn = document.getElementById('back-to-top');
@@ -548,7 +467,7 @@
     });
   }
 
-  // ─── TOP SCROLL PROGRESS INDICATOR ──────────
+  // ─── TOP SCROLL PROGRESS INDICATOR ────────────
   (function initScrollProgress() {
     let bar = document.getElementById('scroll-progress-bar');
     if (!bar) {
@@ -566,18 +485,7 @@
     updateProgress();
   })();
 
-  // ─── PROFILE PHOTO INTERACTION & HOLOGRAPHIC PULSE ───
-  const profileElements = document.querySelectorAll('.hero-photo-wrap, .hero-photo, .about-photo-container, .about-photo, .about-photo-inner');
-  profileElements.forEach(el => {
-    el.style.cursor = 'pointer';
-    el.addEventListener('click', (e) => {
-      const wrap = el.closest('.hero-photo-wrap, .about-photo-container') || el;
-      wrap.classList.add('profile-pulse-glow');
-      setTimeout(() => wrap.classList.remove('profile-pulse-glow'), 900);
-    });
-  });
-
-  // ─── AUTO-SELECT PACKAGE FROM URL QUERY PARAMS ───
+  // ─── AUTO-SELECT PACKAGE FROM URL QUERY PARAMS ─
   (function handleUrlParams() {
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get('service');
@@ -596,30 +504,9 @@
     }
   })();
 
-  // ─── PROJECTS CATEGORY FILTER (projects.html) ──
-  const projFilterBtns = document.querySelectorAll('.project-filter-btn');
-  const projArchiveCards = document.querySelectorAll('.project-archive-card');
-  if (projFilterBtns.length && projArchiveCards.length) {
-    projFilterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        playClickSound('button');
-        projFilterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        projArchiveCards.forEach(card => {
-          const cats = (card.dataset.category || '').split(/\s+/);
-          const match = filter === 'all' || cats.includes(filter);
-          card.style.display = match ? '' : 'none';
-          if (match) card.classList.add('visible');
-        });
-      });
-    });
-  }
-
   // ─── FOOTER YEAR ──────────────────────────────
   document.querySelectorAll('.footer-year').forEach(el => {
     el.textContent = new Date().getFullYear();
   });
 
 })();
-
